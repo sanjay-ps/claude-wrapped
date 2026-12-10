@@ -12,7 +12,8 @@
   --serif:"Source Serif 4","Tiempos Headline",ui-serif,Georgia,serif;--sans:Inter,"Styrene B",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 html,body{margin:0;height:100%;background:#1F1E1D}
 body{display:grid;place-items:center;font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
-.stage{position:relative;width:min(100vw,56.25vh);aspect-ratio:9/16;container-type:inline-size;overflow:hidden;background:var(--ivory);user-select:none;-webkit-user-select:none;cursor:pointer}
+.stage{position:relative;width:min(100vw,56.25vh);aspect-ratio:9/16;container-type:inline-size;overflow:hidden;background:var(--ivory);user-select:none;-webkit-user-select:none;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.stage *{-webkit-tap-highlight-color:transparent}
 @media (max-width:600px){.stage{width:100vw;height:100dvh;aspect-ratio:auto}}
 .rec body{place-items:start}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s var(--film),visibility 0s .6s;color:var(--fg)}
@@ -191,18 +192,43 @@ b{font-weight:600;color:var(--fg)}
 .btns button.lab{width:auto;display:flex;gap:1.2cqw;padding:0 3.2cqw 0 2.6cqw;border-radius:99px;background:#FAF9F5;font:600 2.9cqw/1 var(--sans);color:#141413}
 .stage [hidden]{display:none!important}
 .sheet{position:absolute;inset:0;z-index:9;display:flex;align-items:flex-end;background:rgba(20,20,19,.5);-webkit-backdrop-filter:blur(2cqw);backdrop-filter:blur(2cqw);cursor:default}
-.shc{flex:1;margin:3cqw;padding:5cqw;border-radius:5cqw;background:#FAF9F5;color:#141413;display:flex;flex-direction:column;gap:3.6cqw;box-shadow:0 4cqw 12cqw rgba(0,0,0,.35)}
+.shc{flex:1;min-width:0;margin:3cqw;padding:5cqw;border-radius:5cqw;background:#FAF9F5;color:#141413;display:flex;flex-direction:column;gap:3.6cqw;box-shadow:0 4cqw 12cqw rgba(0,0,0,.35)}
 .shh{display:flex;align-items:center;justify-content:space-between;font:600 4.8cqw/1.1 var(--sans);letter-spacing:-.02em}
 .shh button{width:8cqw;height:8cqw;border:0;border-radius:50%;background:rgba(20,20,19,.08);font:400 5cqw/1 var(--sans);color:#141413;cursor:pointer}
 .shr{display:flex;gap:1cqw;padding:1cqw;border-radius:99px;background:rgba(20,20,19,.07)}
 .shr button{flex:1;border:0;border-radius:99px;padding:2.3cqw 0;background:none;font:500 2.9cqw/1 var(--sans);color:rgba(20,20,19,.72);cursor:pointer}
 .shr button.on{background:#141413;color:#FAF9F5}
-.shp{height:74cqw;display:grid;place-items:center;border-radius:3cqw;background:#EFEAE1}
-.shp img{max-width:92%;max-height:68cqw;border-radius:1.6cqw;box-shadow:0 2cqw 6cqw rgba(20,20,19,.25)}
+.shp{height:64cqw;display:grid;place-items:center;border-radius:3cqw;background:#EFEAE1}
+.shp img{max-width:92%;max-height:58cqw;border-radius:1.6cqw;box-shadow:0 2cqw 6cqw rgba(20,20,19,.25)}
 .shp span{font:500 2.6cqw/1.4 var(--mono);color:rgba(20,20,19,.55);text-align:center;padding:0 6cqw}
+.shl{display:flex;align-items:center;gap:2cqw;padding:1.2cqw 1.2cqw 1.2cqw 3.6cqw;border-radius:99px;background:rgba(20,20,19,.07)}
+.shl span{flex:1;min-width:0;font:500 2.6cqw/1.2 var(--mono);color:rgba(20,20,19,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shl button{flex:none;border:0;border-radius:99px;padding:2.5cqw 3.8cqw;background:#141413;color:#FAF9F5;font:600 2.9cqw/1 var(--sans);cursor:pointer}
+.shn{margin:-2.2cqw 0 0;font:400 2.5cqw/1.4 var(--sans);color:rgba(20,20,19,.56);text-align:center}
 .sha{display:flex;gap:2cqw}
 .sha button{flex:1;border:0;border-radius:99px;padding:3.6cqw 0;font:600 3.4cqw/1 var(--sans);cursor:pointer;background:rgba(20,20,19,.08);color:#141413}
 .sha button.pri{background:#D97757;color:#FAF9F5}.sha button:disabled{opacity:.45;cursor:default}
+/* the closing screen: the card in three shapes, and the two ways to share */
+.shapes{display:flex;align-items:flex-end;gap:3.4cqw;margin-top:8cqw}
+.shapes figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2.4cqw}
+.shapes i{display:grid;gap:1.1cqw;padding:1.7cqw;box-sizing:border-box;border-radius:2.2cqw;background:linear-gradient(165deg,#FAF9F5,#F5E2D5);box-shadow:0 3cqw 8cqw rgba(20,20,19,.22)}
+.shapes .s916{height:34cqw;aspect-ratio:9/16;grid-template-rows:auto 1fr}.shapes .s11{height:22cqw;aspect-ratio:1;grid-template-rows:auto 1fr}
+.shapes .s169{height:17cqw;aspect-ratio:16/9;grid-template-columns:34% 1fr}
+.shapes b{height:1.5cqw;border-radius:.4cqw;background:linear-gradient(90deg,#141413 0 52%,transparent 52% 58%,#D97757 58% 80%,transparent 80%)}
+.shapes .s169 b{height:auto;background:linear-gradient(#141413 0 0) 0 0/88% 1.5cqw no-repeat,linear-gradient(#D97757 0 0) 0 2.4cqw/52% 1.5cqw no-repeat}
+.shapes em{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:.5cqw}
+.shapes u{grid-column:span 2;border-radius:.4cqw;background:#FFFFFF;box-shadow:0 .2cqw .6cqw rgba(20,20,19,.08)}
+.shapes u.n{grid-column:span 1}.shapes u.hot{grid-row:span 2;background:linear-gradient(155deg,#E38A6A,#B4532E)}.shapes u.dk{background:#1F1E1D}
+.shapes figcaption{font:500 2.3cqw/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);white-space:nowrap}
+.ctas{display:flex;flex-wrap:wrap;gap:2.4cqw;margin-top:9cqw}
+.cta{display:inline-flex;align-items:center;gap:1.8cqw;border:0;border-radius:99px;padding:3.4cqw 5cqw 3.4cqw 4.2cqw;font:600 3.6cqw/1 var(--sans);background:rgba(250,249,245,.95);color:#141413;cursor:pointer;box-shadow:0 2cqw 6cqw rgba(20,20,19,.18)}
+.cta.pri{background:#141413;color:#FAF9F5}.cta svg{width:4.4cqw;height:4.4cqw}
+/* a ripple where you tap, and a pause or play sign when the middle is tapped */
+.tap{position:absolute;z-index:7;width:26cqw;height:26cqw;margin:-13cqw 0 0 -13cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(217,119,87,.42),rgba(217,119,87,0));pointer-events:none;animation:tap .55s var(--ease) forwards}
+@keyframes tap{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+.psign{position:absolute;z-index:7;left:50%;top:50%;width:18cqw;height:18cqw;margin:-9cqw 0 0 -9cqw;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,19,.45);pointer-events:none;animation:sign .7s var(--ease) forwards}
+.psign svg{width:7cqw;height:7cqw}
+@keyframes sign{0%{transform:scale(.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
 .still .bar,.still .btns,.rec .btns{display:none}
 .still *,.still *::before{animation:none!important;transition:none!important}
 .paused *{animation-play-state:paused!important}
@@ -223,6 +249,8 @@ h1{font-weight:600;letter-spacing:-.04em}h2{font-weight:600;letter-spacing:-.035
     <div class="shr" id="shr"><button data-r="story">Story 9:16</button><button data-r="square">Square 1:1</button><button data-r="wide">Wide 16:9</button></div>
     <div class="shp"><img id="shi" alt="" hidden><span id="shw"></span></div>
     <div class="sha"><button id="shgo" class="pri">Share</button><button id="shsave">Save image</button></div>
+    <div class="shl" id="shl"><span id="shu"></span><button id="shc">Copy link</button></div>
+    <p class="shn" id="shn">Anyone with this link can see your whole story.</p>
   </div></div>
 </main>
 <script>
@@ -231,11 +259,14 @@ var S = /*STORY*/;
   var Q = new URLSearchParams(location.search), STILL = Q.get('still'), REC = STILL === 'rec';
   if (STILL) document.documentElement.className = REC ? 'rec' : 'still';
   var RAYS = [[0, 46, 9.5], [31, 39, 8], [64, 47, 10], [97, 36, 7.5], [129, 44, 9], [161, 40, 8], [195, 47, 9.5], [227, 35, 7.5], [259, 44, 9], [292, 38, 8], [325, 46, 9.5]];
-  var TOP = { uses: 24, cover: 30, stat: 34, months: 24, heatmap: 24, clock: 28, list: 22, terminal: 26, quote: 40, facts: 25, profile: 30, bento: 18 };
+  var TOP = { share: 30, uses: 24, cover: 30, stat: 34, months: 24, heatmap: 24, clock: 28, list: 22, terminal: 26, quote: 40, facts: 25, profile: 30, bento: 18 };
   var $ = function (id) { return document.getElementById(id); };
-  var stage = $('stage'), list = S.slides;
-  var K = { cover: cover, stat: stat, months: months, heatmap: calendar, clock: clock, list: ranked, terminal: terminal, uses: uses, quote: quote, facts: facts, profile: profile, bento: bento };
+  var stage = $('stage'), list = REC && S.reel ? cut(S) : S.slides;  // the video plays the reel: the key screens in 30 seconds
+  var K = { cover: cover, stat: stat, months: months, heatmap: calendar, clock: clock, list: ranked, terminal: terminal, uses: uses, quote: quote, facts: facts, profile: profile, bento: bento, share: share };
   var REPO = S.repo || 'https://github.com/sanjay-ps/claude-wrapped';
+  var LINK = S.link || (/(^#|&)s=/.test(location.hash) || /^\/s\/\w+$/.test(location.pathname) ? location.href : '');  // build.py puts the link in the page; the viewer is opened from it
+  var SHORT = /\/s\/\w+$/.test(LINK.split('#')[0]) ? LINK.split('#')[0] : '';  // a short link: the story is kept on the site, so the link stays short
+  var FIN = list.reduce(function (f, s, i) { return s.kind === 'bento' ? i : f; }, list.length - 1);  // the whole-year card: the one drawn in three shapes
   $('logo').href = REPO; $('logo').innerHTML = spark() + '<b>' + e(REPO.split('/').pop()) + '</b><span>' + e(REPO.replace(/^https?:\/\//, '').split('/').slice(0, 2).join('/')) + '</span>';
   if (STILL && /^(square|wide)$/.test(Q.get('ratio'))) stage.classList.add('r-' + Q.get('ratio'));
   $('slides').innerHTML = list.map(section).join('');
@@ -243,34 +274,46 @@ var S = /*STORY*/;
   reels(document); ready().then(function () { snug(document); fit(document); });
   var slides = [].slice.call(document.querySelectorAll('.slide')), fills = [].slice.call(document.querySelectorAll('.bar b'));
   var cur = -1, t0 = 0, paused = false, locked = false, ended = false, audio = null, master = null, muted = false, timer = 0;
-  var SIZES = { story: [1080, 1920], square: [1080, 1080], wide: [1920, 1080] }, faces = null, shot = null, shotUrl = '', sheetAt = 0, sheetWas = false, asked = 0, offered = false, saver = null;
-  window.__wrapped = { names: list.map(function (s) { return s.id; }), durs: list.map(secs), record: function () { go(0); requestAnimationFrame(tick); }, audio: offline, picture: picture };
+  var SIZES = { story: [1080, 1920], square: [1080, 1080], wide: [1920, 1080] }, faces = null, shot = null, shotUrl = '', sheetAt = 0, sheetWas = false, asked = 0, saver = null;
+  window.__wrapped = { names: list.map(function (s) { return s.id; }), durs: list.map(secs), record: function () { go(0); requestAnimationFrame(tick); }, audio: offline, picture: picture, finale: list[FIN].id };
   if (STILL && !REC) show(Math.max(0, window.__wrapped.names.indexOf(location.hash.slice(1))));
   else if (!REC) { go(Math.max(0, window.__wrapped.names.indexOf(location.hash.slice(1)))); requestAnimationFrame(tick); wire(); }
   icons();
 
   function go(i) { i = Math.max(0, Math.min(list.length - 1, i)); var was = cur; show(i); cur = i; t0 = performance.now(); ended = false; if (paused) paused = t0;
-    if (i === list.length - 1 && was !== i && audio) chime(audio, master, audio.currentTime + .15);
+    if (i === FIN && was !== i && audio) chime(audio, master, audio.currentTime + .15);
     if (!STILL) icons();
     fills.forEach(function (f, j) { f.style.transform = 'scaleX(' + (j < i ? 1 : 0) + ')'; }); }
   function show(i) { slides.forEach(function (el, j) { el.classList.toggle('on', j === i); }); stage.classList.toggle('dark', /ember|clay/.test(list[i].mood || '')); }
   function tick(now) {
     if (!paused && !ended && cur >= 0) { var p = (now - t0) / 1000 / dur(list[cur]); fills[cur].style.transform = 'scaleX(' + Math.min(1, p) + ')';
-      if (p >= 1) { if (cur < list.length - 1) go(cur + 1); else { ended = true; fadeOut(); if (!offered && !STILL) { offered = true; openSheet(cur); } } } }
+      if (p >= 1) { if (cur < list.length - 1) go(cur + 1); else { ended = true; fadeOut(); } } }
     requestAnimationFrame(tick);
   }
   function wire() {
-    var down = 0, held = 0;
-    stage.addEventListener('pointerdown', function (ev) { if (ev.target.closest('button,a,.sheet')) return; down = performance.now(); held = setTimeout(function () { pause(true); }, 220); });
+    // tap the left third to go back, the right third to go on, the middle to pause; swipe either way; hold to pause for a moment
+    var down = 0, held = 0, x0 = 0, y0 = 0;
+    stage.addEventListener('pointerdown', function (ev) { if (ev.target.closest('button,a,.sheet')) return; down = performance.now(); x0 = ev.clientX; y0 = ev.clientY;
+      held = setTimeout(function () { pause(true); }, 220); });
+    stage.addEventListener('pointermove', function (ev) { if (down && Math.abs(ev.clientX - x0) > 12) clearTimeout(held); });
+    stage.addEventListener('pointercancel', function () { clearTimeout(held); if (down) { down = 0; pause(false); } });
     stage.addEventListener('pointerup', function (ev) {
-      if (ev.target.closest('button,a,.sheet') || !down) return; clearTimeout(held); var long = performance.now() - down > 220; down = 0; pause(false); if (long) return;
+      if (ev.target.closest('button,a,.sheet') || !down) return; clearTimeout(held);
+      var long = performance.now() - down > 220, dx = ev.clientX - x0, dy = ev.clientY - y0, r = stage.getBoundingClientRect(); down = 0; pause(false);
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) { go(dx < 0 ? cur + 1 : cur - 1); return; }  // a swipe
+      if (long) return;
+      ripple(ev.clientX - r.left, ev.clientY - r.top);
       if (!audio) { sound(true); return; }
-      var r = stage.getBoundingClientRect(); go(ev.clientX - r.left < r.width * .3 ? cur - 1 : cur + 1);
+      var at = (ev.clientX - r.left) / r.width;
+      if (at < .3) go(cur - 1); else if (at > .7) go(cur + 1); else { toggle(); sign(locked); }
     });
     document.addEventListener('keydown', function (ev) { if (!$('sheet').hidden) { if (ev.key === 'Escape') closeSheet(); return; } if (ev.key === ' ') { ev.preventDefault(); toggle(); } else if (ev.key === 'ArrowRight') go(cur + 1); else if (ev.key === 'ArrowLeft') go(cur - 1); });
     $('pse').addEventListener('click', toggle);
     $('snd').addEventListener('click', function () { sound(!audio || muted); });
-    $('shb').addEventListener('click', function () { openSheet(cur); });
+    $('shb').addEventListener('click', function () { openSheet(list[cur].kind === 'share' ? FIN : cur); });
+    $('shc').addEventListener('click', function () { copyLink($('shc')); });
+    $('slides').addEventListener('click', function (ev) { var b = ev.target.closest('[data-act]'); if (!b) return;
+      if (b.getAttribute('data-act') === 'image') openSheet(FIN); else copyLink(b.querySelector('span')); });
     $('shx').addEventListener('click', closeSheet);
     $('sheet').addEventListener('click', function (ev) { if (ev.target === $('sheet')) closeSheet(); });
     $('shr').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) make(b.getAttribute('data-r')); });
@@ -283,8 +326,14 @@ var S = /*STORY*/;
     if (audio) paused ? audio.suspend() : audio.resume();
     stage.classList.toggle('paused', !!paused); icons(); }
   function toggle() { locked = !locked; pause(locked); }
+  function ripple(x, y) { var d = document.createElement('span'); d.className = 'tap'; d.style.left = x + 'px'; d.style.top = y + 'px'; stage.appendChild(d); setTimeout(function () { d.remove(); }, 600); }
+  function sign(paused) {
+    var d = document.createElement('div'); d.className = 'psign';  // not .sign: the quote screen's signature line uses that
+    d.innerHTML = '<svg viewBox="0 0 24 24" fill="#FAF9F5">' + (paused ? '<rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/>' : '<path d="M8 5.5v13l11-6.5z"/>') + '</svg>';
+    stage.appendChild(d); setTimeout(function () { d.remove(); }, 750);
+  }
   function icons() {
-    var last = cur === list.length - 1;
+    var last = cur === FIN || (list[cur] && list[cur].kind === 'share');
     $('shb').className = last ? 'lab' : '';
     $('shb').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#141413" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>' + (last ? '<span>Share your year</span>' : '');
     $('snd').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#141413" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>' +
@@ -322,9 +371,24 @@ var S = /*STORY*/;
   /* share: the sheet makes the image first, so Share can open the phone's share sheet straight from the tap */
   function openSheet(i) {
     sheetAt = i; sheetWas = locked; locked = true; pause(true);
-    var last = i === list.length - 1;
+    var last = i === FIN;
     $('sht').textContent = last ? 'Share your year' : 'Share this screen'; $('shr').hidden = !last; $('sheet').hidden = false;
+    $('shl').hidden = $('shn').hidden = !LINK; $('shu').textContent = (SHORT || LINK).replace(/^https?:\/\//, '');
+    if (LINK && !SHORT && /#s=/.test(LINK)) $('shn').textContent = 'Copy link saves your story on ' + new URL(LINK).host + ', so the link stays short. Anyone with it can see your whole story.';
     make('story');
+  }
+  function copyLink(label) {  // a short link when the site can make one (it keeps the story); the long link otherwise
+    var was = label.textContent, long = /#s=/.test(LINK) && !SHORT;
+    var url = !long ? Promise.resolve(SHORT || LINK) : fetch(new URL('/api/share', LINK), { method: 'POST', body: LINK.split('#s=')[1] })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { SHORT = j.url; $('shu').textContent = SHORT.replace(/^https?:\/\//, ''); return SHORT; })
+      .catch(function () { return LINK; });
+    var done = function () { label.textContent = 'Link copied'; setTimeout(function () { label.textContent = was; }, 1800); };
+    var byHand = function (u) { var ta = document.createElement('textarea'); ta.value = u; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) { label.textContent = 'Press and hold to copy'; } ta.remove(); };
+    if (long) label.textContent = 'Making link…';
+    if (long && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write)  // Safari copies only during the tap, so it gets the link while it is still on its way
+      return navigator.clipboard.write([new ClipboardItem({ 'text/plain': url.then(function (u) { return new Blob([u], { type: 'text/plain' }); }) })]).then(done, function () { url.then(byHand); });
+    url.then(function (u) { (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(u) : Promise.reject()).then(done, function () { byHand(u); }); });
   }
   function closeSheet() { $('sheet').hidden = true; locked = sheetWas; pause(locked); }
   function make(shape) {
@@ -332,7 +396,7 @@ var S = /*STORY*/;
     [].forEach.call($('shr').children, function (b) { b.classList.toggle('on', b.getAttribute('data-r') === shape); });
     picture(sheetAt, shape).then(function (blob) {
       if (ask !== asked) return;
-      shot = new File([blob], 'claude-wrapped-' + S.year + '-' + (sheetAt === list.length - 1 ? shape : list[sheetAt].id) + '.png', { type: 'image/png' });
+      shot = new File([blob], 'claude-wrapped-' + S.year + '-' + (sheetAt === FIN ? shape : list[sheetAt].id) + '.png', { type: 'image/png' });
       if (shotUrl) URL.revokeObjectURL(shotUrl); shotUrl = URL.createObjectURL(blob);
       $('shi').src = shotUrl; $('shi').hidden = false; $('shw').hidden = true; $('shsave').disabled = $('shgo').disabled = false;
       $('shgo').hidden = !!window.claude || !(navigator.canShare && navigator.canShare({ files: [shot] }));  // a claude.ai link refuses Web Share
@@ -436,6 +500,14 @@ var S = /*STORY*/;
       (s.families ? '<div class="fam rise" style="--i:3"><div class="fbar">' + s.families.map(function (f) { return '<i style="flex:' + Math.max(f[1], 1.5) + ';background:' + e(f[2]) + '"></i>'; }).join('') +
         '</div><div class="fkeys">' + s.families.map(function (f) { return '<span><i style="background:' + e(f[2]) + '"></i>' + e(f[0]) + ' <b>' + f[1] + '%</b></span>'; }).join('') + '</div></div>' : '') +
       (s.mention ? '<p class="mention rise" style="--i:4">' + spark() + '<span>' + m(s.mention) + '</span></p>' : '') + ld(s, 5); }
+  function share(s) {  // the closing screen; its buttons work in the page and stay as a picture in the video
+    var up = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
+    var chain = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>';
+    return eb(s, 0) + '<h1 class="rise" style="--i:1">' + m(s.title) + '</h1>' + ld(s, 2) +
+      '<div class="shapes rise" style="--i:3">' + [['s916', 'Story 9:16'], ['s11', 'Square 1:1'], ['s169', 'Wide 16:9']].map(function (c) {  // a tiny whole-year card in each shape
+        return '<figure><i class="' + c[0] + '"><b></b><em><u class="hot"></u><u class="dk"></u><u></u><u class="n"></u><u class="n"></u><u class="n"></u><u class="n"></u><u></u><u></u><u></u><u></u></em></i><figcaption>' + c[1] + '</figcaption></figure>'; }).join('') + '</div>' +
+      '<div class="ctas rise" style="--i:4"><button class="cta pri" data-act="image">' + up + '<span>Share image</span></button>' + (LINK ? '<button class="cta" data-act="link">' + chain + '<span>Copy link</span></button>' : '') + '</div>';
+  }
   function bento(s) { return eb(s, 0) + h2(s, 1) + (s.haiku ? '<p class="haiku rise" style="--i:2">' + m(s.haiku) + '</p>' : '') + '<div class="bento">' + s.tiles.map(function (t, i) { var num = /^[\d.,]+[KMB%h×]?$/.test(t[0]);
       return '<div class="bt ' + (t[2] || 's') + (t[3] ? ' ' + e(t[3]) : '') + ' rise" style="--i:' + (i + 2) + '">' + (t[3] === 'hot' ? spark() : '') + '<span>' + e(t[1]) + '</span><b' + (num ? ' data-n="' + e(t[0]) + '"' : ' class="tx"') + '>' + e(t[0]) + '</b></div>'; }).join('') + '</div>'; }
 
@@ -461,9 +533,9 @@ var S = /*STORY*/;
   }
   function fadeOut() { if (audio) { master.gain.setTargetAtTime(0, audio.currentTime + 2, .8); setTimeout(function () { clearInterval(timer); }, 6000); } }
   function offline(total) {  // the whole story's music as a base64 WAV, for the video
-    var rate = 44100, ctx = new OfflineAudioContext(2, Math.ceil(rate * total), rate), g = ctx.createGain(), last = secs(list[list.length - 1]);
+    var rate = 44100, ctx = new OfflineAudioContext(2, Math.ceil(rate * total), rate), g = ctx.createGain(), at = list.slice(0, FIN).reduce(function (a, s) { return a + secs(s); }, 0);
     g.connect(ctx.destination); g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(.75, 1); g.gain.setValueAtTime(.75, total - 2.5); g.gain.linearRampToValueAtTime(0, total);
-    score(ctx, g, 0, 0, Math.ceil(total / BAR)); chime(ctx, g, total - last + .15);
+    score(ctx, g, 0, 0, Math.ceil(total / BAR)); chime(ctx, g, at + .15);  // as the whole-year card opens
     return ctx.startRendering().then(wav);
   }
   function score(ctx, out, t0, from, to) {
@@ -502,6 +574,11 @@ var S = /*STORY*/;
     var q = [.25, .5, .75].map(function (p) { return nz[Math.floor(p * (nz.length - 1))] || 0; });
     return function (v) { return !v ? 0 : v <= q[0] ? 1 : v <= q[1] ? 2 : v <= q[2] ? 3 : 4; }; }
   function legend() { return '<div class="legend">less<i></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i>more</div>'; }
+  function cut(S) {
+    var by = {}; S.slides.forEach(function (s) { by[s.id] = s; });
+    var out = S.reel.filter(function (r) { return by[r[0]]; }).map(function (r) { var c = {}; for (var k in by[r[0]]) c[k] = by[r[0]][k]; c.seconds = +r[1] || 4; return c; });
+    return out.length ? out : S.slides;
+  }
   function secs(s) { return +s.seconds || 6; }
   function dur(s) { return secs(s) * (REC ? 1 : +S.pace || 1.35); }
   function day(k) { return new Date(k + 'T00:00:00'); }

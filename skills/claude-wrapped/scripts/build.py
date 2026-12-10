@@ -7,7 +7,7 @@ Writes out_dir/publish.txt: the files that may go into a shared page.
 Writes out_dir/link.txt: a link that opens the story in the viewer on any device. It holds the whole story."""
 import base64, json, pathlib, re, sys, urllib.request, zlib
 
-KINDS = {'cover', 'stat', 'months', 'heatmap', 'clock', 'uses', 'terminal', 'quote', 'facts', 'profile', 'bento'}
+KINDS = {'cover', 'stat', 'months', 'heatmap', 'clock', 'uses', 'terminal', 'quote', 'facts', 'profile', 'bento', 'share'}
 MOODS = {'ivory', 'sand', 'clay', 'ember'}
 SPARKS = {'tr', 'bl', 'c'}
 HERE = pathlib.Path(__file__).parent.parent
@@ -23,9 +23,10 @@ def main():
     t = (HERE / 'assets/template.html').read_text()
     t = t.replace('<title>Claude Wrapped</title>', '<title>' + esc(story.get('title', 'Claude Wrapped')) + '</title>')
     t = inline_fonts(t)
-    (out / 'index.html').write_text(t.replace('/*STORY*/', json.dumps(story, ensure_ascii=False).replace('<', '\\u003c')))
-    (out / 'publish.txt').write_text('index.html\n')
     url = link(story)
+    page = dict(story, link=url)  # the page's Copy link button; the link itself holds the story without it
+    (out / 'index.html').write_text(t.replace('/*STORY*/', json.dumps(page, ensure_ascii=False).replace('<', '\\u003c')))
+    (out / 'publish.txt').write_text('index.html\n')
     (out / 'link.txt').write_text(url + '\n')
     print('built', out / 'index.html', len(story['slides']), 'screens')
     print('link:', url)
@@ -39,6 +40,8 @@ def check(story):
         if s.get('mood', 'ivory') not in MOODS: sys.exit(f"'{s['id']}': mood must be one of {sorted(MOODS)}")
         if s.get('spark') and s['spark'] not in SPARKS: sys.exit(f"'{s['id']}': spark must be one of {sorted(SPARKS)}")
         if s.get('seconds', 6) % 2: sys.exit(f"'{s['id']}': use an even number of seconds")
+    for r in story.get('reel', []):
+        if r[0] not in ids: sys.exit(f"reel: no screen '{r[0]}'")
 
 
 def link(story):

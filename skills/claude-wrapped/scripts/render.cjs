@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Usage: node render.cjs out_dir [--video]
-// Writes out_dir/share/<screen>.png (1080x1920), share/collage.png (every screen in story order), the last screen as
+// Writes out_dir/share/<screen>.png (1080x1920), share/collage.png (every screen in story order), the whole-year card as
 // share/wrapped-story.png (1080x1920), wrapped-square.png (1080x1080) and wrapped-wide.png (1920x1080) and,
-// with --video, share/claude-wrapped.mp4 (1080x1920, 30 fps, with the page's own music).
+// with --video, share/claude-wrapped.mp4: the story's reel (its key screens, 30 seconds), 1080x1920, 30 fps, with the page's own music.
 // Needs Playwright (npm i playwright; set PLAYWRIGHT to its path if it isn't next to this script), Google Chrome and ffmpeg.
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
@@ -18,23 +18,19 @@ const serve = r => {
   const b = await chromium.launch({ channel: 'chrome', args: ['--disable-partial-raster', '--disable-gpu-rasterization'] });
   const c = await b.newContext({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 }); await c.route(HOST + '**', serve);
   const p = await c.newPage(); p.on('pageerror', e => console.error('page error:', e.message));
-  await p.goto(HOST + '?still=1'); const { names, durs } = await p.evaluate(() => ({ names: window.__wrapped.names, durs: window.__wrapped.durs }));
+  await p.goto(HOST + '?still=1'); const { names, finale } = await p.evaluate(() => ({ names: window.__wrapped.names, finale: window.__wrapped.finale }));
   for (const n of names) {
     await p.goto('about:blank'); await p.goto(HOST + '?still=1#' + n); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(900);
     await p.screenshot({ path: path.join(share, n + '.png') }); console.log(n);
   }
   collage(names);
-  for (const [shape, w, h] of [['story', 540, 960], ['square', 540, 540], ['wide', 960, 540]]) {  // the last screen, ready for any feed
+  for (const [shape, w, h] of [['story', 540, 960], ['square', 540, 540], ['wide', 960, 540]]) {  // the whole-year card, ready for any feed
     await p.setViewportSize({ width: w, height: h });
-    await p.goto('about:blank'); await p.goto(HOST + `?still=1&ratio=${shape}#${names[names.length - 1]}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(900);
+    await p.goto('about:blank'); await p.goto(HOST + `?still=1&ratio=${shape}#${finale}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(900);
     await p.screenshot({ path: path.join(share, `wrapped-${shape}.png`) }); console.log(`wrapped-${shape}.png`);
   }
-  if (process.argv.includes('--video')) {
-    const total = durs.reduce((a, x) => a + x, 0);
-    const wav = path.join(os.tmpdir(), `wrapped-${process.pid}.wav`);
-    fs.writeFileSync(wav, Buffer.from(await p.evaluate(t => window.__wrapped.audio(t), total), 'base64'));
-    await c.close(); await video(b, total, wav); fs.rmSync(wav);
-  } else await c.close();
+  await c.close();
+  if (process.argv.includes('--video')) await video(b);
   await b.close();
 })();
 
@@ -47,11 +43,13 @@ function collage(names) {
   fs.rmSync(list); console.log(`collage.png (${cols}×${rows})`);
 }
 
-async function video(b, total, wav) {
+async function video(b) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wrapped-'));
   // The recorder can lose a strip at the bottom, so the page is taller than the story; a white bar under it marks the start
   const v = await b.newContext({ viewport: { width: 1080, height: 2000 }, recordVideo: { dir: tmp, size: { width: 1080, height: 2000 } } }); await v.route(HOST + '**', serve);
   const q = await v.newPage(); await q.goto(HOST + '?still=rec'); await q.evaluate(() => document.fonts.ready); await q.waitForTimeout(1200);
+  const total = (await q.evaluate(() => window.__wrapped.durs)).reduce((a, x) => a + x, 0), wav = path.join(tmp, 'music.wav');  // the reel, as the recording page plays it
+  fs.writeFileSync(wav, Buffer.from(await q.evaluate(t => window.__wrapped.audio(t), total), 'base64'));
   await q.evaluate(() => { document.body.style.background = '#000'; const m = document.createElement('div'); m.style.cssText = 'position:fixed;left:0;top:1940px;width:100%;height:30px;background:#fff'; document.body.appendChild(m); window.__wrapped.record(); });
   await q.waitForTimeout(total * 1000 + 1500); await v.close();
   const f = path.join(tmp, fs.readdirSync(tmp).find(x => x.endsWith('.webm')));

@@ -11,6 +11,7 @@ FULL = 'January February March April May June July August September October Nove
 BOOKS = [(17000, 'The Little Prince'), (30000, 'Animal Farm'), (47000, 'The Great Gatsby'), (77000, 'Harry Potter and the Philosopher’s Stone'),
          (100000, 'To Kill a Mockingbird'), (206000, 'Moby-Dick'), (587000, 'War and Peace')]  # well-known approximate word counts
 FAMILY = {'Opus': '#D97757', 'Fable': '#141413', 'Sonnet': '#6A9BCC', 'Haiku': '#788C5D'}
+REEL = [('start', 3), ('prompts', 3), ('days', 4), ('uses', 4), ('catchphrase', 3), ('tokens', 4), ('type', 4), ('finale', 5)]  # the 30-second video
 TYPES = [  # name, score (the highest wins), and the description it starts from; Claude rewrites it with the person
     ('The Simplifier', lambda s: use(s, 'Understanding') / .12, 'You treat Claude like a sharp colleague you trust to cut to the point. {Understanding} of your prompts ask why, or for it simpler.'),
     ('The Reviewer', lambda s: use(s, 'Reviewing') / .10, 'You read before you ship. {Reviewing} of your prompts are about reviews: Claude does the legwork, you make the call.'),
@@ -30,9 +31,10 @@ def main():
     a, h, t, prev = s['all_usage'], s['human'], s['all_usage']['tokens'], s.get('previous_year') or {}
     ranked = sorted(TYPES, key=lambda x: -x[1](s))
     slides = [cover(s, who, prev), prompts(s, prev), sessions(s, prev), days(s, prev), hours(s), uses(s), toolbox(s), lines(s, prev),
-              on_repeat(s), catchphrase(s), claude_voice(s), fun_facts(s), tokens(s, prev), models(s), kind(s, ranked), finale(s, who, ranked)]
+              on_repeat(s), catchphrase(s), claude_voice(s), fun_facts(s), tokens(s, prev), models(s), kind(s, ranked), finale(s, who, ranked), share()]
     story = {'title': f"{who}'s Claude Wrapped {s['year']}", 'who': who, 'year': s['year'], 'repo': REPO,
              'slides': [{k: v for k, v in x.items() if v is not None} for x in slides if x]}
+    story['reel'] = reel([x['id'] for x in story['slides']])
     json.dump(story, open(sys.argv[2], 'w'), ensure_ascii=False, indent=1)
     print('drafted', sys.argv[2], len(story['slides']), 'screens; type:', ranked[0][0])
 
@@ -213,6 +215,18 @@ def finale(s, who, ranked):
     whose = 'Your' if who == 'You' else f"{who}’s"
     return {'kind': 'bento', 'id': 'finale', 'seconds': 12, 'mood': 'ivory', 'eyebrow': f"Claude Wrapped · {s['year']}", 'title': f"{whose} whole ==year==.",
             'haiku': 'Ask, and Claude replies.\nA whole year of “let me check.”\nShip it, then once more.', 'tiles': tiles}
+
+
+def reel(ids):
+    """The video's cut: the key screens, 30 seconds in all; a missing screen's time goes to the finale."""
+    out = [[i, n] for i, n in REEL if i in ids]
+    if out: out[-1][1] += 30 - sum(n for _, n in out)
+    return out
+
+
+def share():
+    return {'kind': 'share', 'id': 'share', 'seconds': 6, 'mood': 'clay', 'spark': 'tr', 'eyebrow': 'Your turn', 'title': 'Share your ==year==.',
+            'text': 'Post the card, or send the link: it opens this whole story on any phone.'}
 
 
 # ---------- helpers ----------

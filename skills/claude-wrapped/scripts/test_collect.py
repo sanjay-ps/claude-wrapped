@@ -4,7 +4,7 @@ import sys, os, json, base64, zlib
 sys.argv = ['collect.py', os.devnull]
 sys.path.insert(0, os.path.dirname(__file__))
 from collect import safe, hide, model_name, programs
-from draft import compact, book, delta
+from draft import compact, book, delta, reel
 from build import link, SITE
 
 for ok in ('in short and simple terms', 'post it', 'commit and push', 'who are you', 'hi'):
@@ -22,4 +22,6 @@ url = link(story)
 assert url.startswith(SITE + 'w/#s=') and '?' not in url and '=' not in url.split('#s=')[1], url  # after #, never ?s=; base64url without padding
 packed = url.split('#s=')[1]
 assert json.loads(zlib.decompress(base64.urlsafe_b64decode(packed + '=' * (-len(packed) % 4)), -15)) == story  # survives encode and decode
+assert sum(n for _, n in reel(['start', 'prompts', 'days', 'uses', 'catchphrase', 'tokens', 'type', 'finale', 'share'])) == 30
+assert reel(['start', 'tokens', 'finale']) == [['start', 3], ['tokens', 4], ['finale', 23]]  # a missing screen's time goes to the finale
 print('ok')

@@ -2,18 +2,18 @@
   <img src="docs/hero.jpg" alt="claude-wrapped: your year with Claude Code, wrapped" width="100%">
 </p>
 
-Your year with Claude Code, as a Spotify-Wrapped-style story in Claude's colours. Claude reads what Claude Code already keeps on your computer, counts your year, and tells it back to you in 16 screens, with its own music.
+Your year with Claude Code, as a Spotify-Wrapped-style story in Claude's colours. Claude reads what Claude Code already keeps on your computer, counts your year, and tells it back to you in 16 screens, with its own music, then asks you to share it.
 
 ## What you get
 
 <p align="center">
-  <img src="docs/collage.jpg" alt="All 16 screens of a Claude Wrapped" width="100%">
+  <img src="docs/collage.jpg" alt="Every screen of a Claude Wrapped" width="100%">
 </p>
 <p align="center"><sub>Made-up data for a person called Alex (<a href="docs/example/story.json">docs/example/story.json</a>). Yours is counted from your own Claude Code files.</sub></p>
 
 - `site/index.html`: the story to tap through, with music. Tap to go on, hold to pause, and share any screen as an image.
 - `site/share/wrapped-story.png`, `wrapped-square.png` and `wrapped-wide.png`: your whole year on one card, in 9:16, 1:1 and 16:9.
-- `site/share/claude-wrapped.mp4`: the same story as a 1080×1920 video, ready for a story or a post.
+- `site/share/claude-wrapped.mp4`: a 30-second 1080×1920 video of the key screens, with music, ready for a story or a post.
 - `site/share/collage.png`, plus one PNG per screen.
 
 The story, in five acts:
@@ -32,7 +32,7 @@ If this computer has last year's data, each screen shows how you compare: "▲ 2
   <img src="docs/share.jpg" alt="The share sheet, and the last screen in wide 16:9 and square 1:1" width="100%">
 </p>
 
-Every screen has a share button that turns it into an image, right in the page. On the last screen, pick the shape for where you post it: **Story 9:16** for Instagram and WhatsApp, **Square 1:1** for most feeds, **Wide 16:9** for LinkedIn and X. On a phone, Share opens the phone's own share sheet; anywhere else, Save image downloads it.
+Every screen has a share button that turns it into an image, right in the page, and gives you a link to your whole story. On the whole-year card, pick the shape for where you post it: **Story 9:16** for Instagram and WhatsApp, **Square 1:1** for most feeds, **Wide 16:9** for LinkedIn and X. On a phone, Share opens the phone's own share sheet; anywhere else, Save image downloads it. The story ends on a screen that asks you to share it.
 
 ## Install
 
@@ -57,10 +57,10 @@ Then ask Claude: **"make my Claude wrapped"**.
 
 ## Private by default
 
-- Everything is counted on your computer, and nothing is uploaded. The page is one file that works offline: its fonts are inside it, and the share images are made in your browser.
+- Everything is counted on your computer, and making your Wrapped uploads nothing. The page is one file that works offline: its fonts are inside it, and the share images are made in your browser.
 - Most people use Claude for work, so nothing about repos, projects, files, languages or code is ever shown. Quotes with links, paths, code, ticket numbers or @mentions are dropped, and Claude shows you every quote before building.
 - Your raw prompts stay in a `private/` folder that Claude offers to delete at the end.
-- Sharing is up to you: Claude only publishes a link if you say yes.
+- Sharing is up to you. Your link keeps the story after the `#`, so opening it sends nothing to a server. Only Copy link uploads: it saves your story on claudewrapped.pages.dev for 400 days to give you a short link. Anyone with either link can see your whole story.
 
 ## Get more of your year
 

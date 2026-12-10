@@ -816,6 +816,50 @@
      "w"
     ]
    ]
+  },
+  {
+   "kind": "share",
+   "id": "share",
+   "seconds": 6,
+   "mood": "clay",
+   "spark": "tr",
+   "eyebrow": "Your turn",
+   "title": "Share your ==year==.",
+   "text": "Post the card, or send the link: it opens this whole story on any phone."
   }
+ ],
+ "reel": [
+  [
+   "start",
+   3
+  ],
+  [
+   "prompts",
+   3
+  ],
+  [
+   "days",
+   4
+  ],
+  [
+   "uses",
+   4
+  ],
+  [
+   "catchphrase",
+   3
+  ],
+  [
+   "tokens",
+   4
+  ],
+  [
+   "type",
+   4
+  ],
+  [
+   "finale",
+   5
+  ]
  ]
 }
