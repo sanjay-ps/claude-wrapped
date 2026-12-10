@@ -49,6 +49,14 @@ Or inside Claude Code:
 
 Then ask Claude: **"make my Claude wrapped"**.
 
+To get a newer version later:
+
+```bash
+claude plugin update wrapped@claude-wrapped
+```
+
+Or turn on auto-update for this marketplace under `/plugin` → Marketplaces.
+
 ## Needs
 
 - Claude Code on your own computer (the data lives there)

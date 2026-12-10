@@ -2,13 +2,20 @@
   "name": "claude-wrapped",
   "owner": {
     "name": "Sanjay",
-    "email": "sanjwhy@gmail.com"
+    "email": "sanjwhy@gmail.com",
+    "url": "https://github.com/sanjay-ps"
   },
   "plugins": [
     {
       "name": "wrapped",
       "source": "./",
-      "description": "Your year with Claude Code as a Spotify-Wrapped-style story."
+      "description": "Your year with Claude Code as a Spotify-Wrapped-style story.",
+      "author": {
+        "name": "Sanjay",
+        "email": "sanjwhy@gmail.com",
+        "url": "https://github.com/sanjay-ps"
+      },
+      "homepage": "https://github.com/sanjay-ps/claude-wrapped"
     }
   ],
   "description": "Your year with Claude Code as a Spotify-Wrapped-style story."
