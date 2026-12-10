@@ -229,6 +229,9 @@ b{font-weight:600;color:var(--fg)}
 .psign{position:absolute;z-index:7;left:50%;top:50%;width:18cqw;height:18cqw;margin:-9cqw 0 0 -9cqw;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,19,.45);pointer-events:none;animation:sign .7s var(--ease) forwards}
 .psign svg{width:7cqw;height:7cqw}
 @keyframes sign{0%{transform:scale(.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
+/* shared images say whose and what: "Alex · Claude Code Wrapped 2026" (on the whole-year card it takes the eyebrow's place) */
+.stamp{position:absolute;z-index:6;top:6.4cqw;left:8cqw;right:8cqw;display:flex;align-items:center;gap:1.4cqw;margin:0;font:600 2.4cqw/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);pointer-events:none}
+.stamp .spark{width:2.8cqw;color:var(--big)}
 .still .bar,.still .btns,.rec .btns{display:none}
 .still *,.still *::before{animation:none!important;transition:none!important}
 .paused *{animation-play-state:paused!important}
@@ -270,6 +273,7 @@ var S = /*STORY*/;
   $('logo').href = HOME; $('logo').innerHTML = spark() + '<span><b>' + e(HOST.split('.')[0]) + '</b>' + e(HOST.slice(HOST.indexOf('.'))) + '</span>';
   if (STILL && /^(square|wide)$/.test(Q.get('ratio'))) stage.classList.add('r-' + Q.get('ratio'));
   $('slides').innerHTML = list.map(section).join('');
+  if (STILL && !REC) stamp(document);  // still screens are the share images
   $('bar').innerHTML = list.map(function () { return '<i><b></b></i>'; }).join('');
   reels(document); ready().then(function () { snug(document); fit(document); });
   var slides = [].slice.call(document.querySelectorAll('.slide')), fills = [].slice.call(document.querySelectorAll('.bar b'));
@@ -326,6 +330,13 @@ var S = /*STORY*/;
     if (audio) paused ? audio.suspend() : audio.resume();
     stage.classList.toggle('paused', !!paused); icons(); }
   function toggle() { locked = !locked; pause(locked); }
+  function stamp(root) {
+    var words = spark() + e((S.who ? S.who + ' · ' : '') + 'Claude Code Wrapped ' + (S.year || ''));
+    [].forEach.call(root.querySelectorAll('.slide'), function (sl) {
+      var eb = sl.querySelector('.bento') && sl.querySelector('.eb');
+      if (eb) eb.innerHTML = words; else sl.insertAdjacentHTML('beforeend', '<p class="stamp">' + words + '</p>');
+    });
+  }
   function ripple(x, y) { var d = document.createElement('span'); d.className = 'tap'; d.style.left = x + 'px'; d.style.top = y + 'px'; stage.appendChild(d); setTimeout(function () { d.remove(); }, 600); }
   function sign(paused) {
     var d = document.createElement('div'); d.className = 'psign';  // not .sign: the quote screen's signature line uses that
@@ -414,7 +425,7 @@ var S = /*STORY*/;
     host.className = 'stage shot' + (shape === 'story' ? '' : ' r-' + shape);
     host.style.width = wh[0] + 'px'; host.style.height = wh[1] + 'px';
     host.innerHTML = section(list[i]).replace('class="slide ', 'class="slide on ') + $('logo').outerHTML.replace(' id="logo"', '');
-    box.appendChild(host); document.body.appendChild(box);
+    box.appendChild(host); document.body.appendChild(box); stamp(host);
     reels(host); snug(host); fit(host);
     return fonts().then(function (css) {
       var wrap = document.createElement('div'), st = document.createElement('style');

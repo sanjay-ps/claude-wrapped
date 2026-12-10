@@ -6,8 +6,10 @@ Offline on the first run, the page links Google Fonts instead. The music is made
 Writes out_dir/publish.txt: the files that may go into a shared page.
 Writes out_dir/link.txt: a link that opens the story in the viewer on any device. It holds the whole story.
 --short (only after the person says yes: it sends their story to the site) saves the story on the site for a short
-link (/s/<id>, kept 400 days) and writes out_dir/qr.png for it. The long link is too long for a QR code."""
-import base64, json, pathlib, re, sys, urllib.request, zlib
+link (/s/<id>, kept 400 days) and writes out_dir/qr.png for it. The long link is too long for a QR code.
+A signed-in Claude account gets one link: running --short again overwrites the story at the same link. Only hashes of the
+account's email (which link) and account id (proof it is theirs) are sent; without an account the link follows the story."""
+import base64, hashlib, json, os, pathlib, re, sys, urllib.error, urllib.request, zlib
 import qr
 
 KINDS = {'cover', 'stat', 'months', 'heatmap', 'clock', 'uses', 'terminal', 'quote', 'facts', 'profile', 'bento', 'share'}
@@ -61,12 +63,29 @@ def link(story):
 
 
 def short(url):
-    """Save the story on the site and return its short link; the same story always gets the same link."""
-    req = urllib.request.Request(SITE + 'api/share', data=url.split('#s=')[1].encode(), method='POST',
-                                 headers={'Content-Type': 'text/plain', 'User-Agent': 'claude-wrapped'})
-    got = json.load(urllib.request.urlopen(req, timeout=20))['url']
+    """Save the story on the site and return its short link: the account's own link, or else one that follows the story."""
+    story, who = url.split('#s=')[1], account()
+    def post(body, kind):
+        req = urllib.request.Request(SITE + 'api/share', data=body.encode(), method='POST', headers={'Content-Type': kind, 'User-Agent': 'claude-wrapped'})
+        return json.load(urllib.request.urlopen(req, timeout=20))['url']
+    try: got = post(json.dumps(dict(who, s=story)), 'application/json') if who else post(story, 'text/plain')
+    except urllib.error.HTTPError as err:
+        if err.code != 409: raise
+        print('this account\'s link was made with a different key: using a link that follows the story')
+        got = post(story, 'text/plain')
     if not got.startswith(SITE + 's/'): raise ValueError(f'unexpected answer {got!r}')
     return got
+
+
+def account():
+    """Hashes of the signed-in Claude account: the email picks the link, the account id proves it is theirs. None without one."""
+    f = pathlib.Path(os.environ.get('CLAUDE_CONFIG_DIR') or pathlib.Path.home()) / '.claude.json'
+    try: a = json.loads(f.read_text()).get('oauthAccount') or {}
+    except Exception: return None
+    email, uid = str(a.get('emailAddress') or '').strip().lower(), str(a.get('accountUuid') or '')
+    if not email or not uid: return None
+    h = lambda t: hashlib.sha256(t.encode()).hexdigest()
+    return {'owner': h('claude-wrapped:' + email), 'key': h('claude-wrapped-key:' + uid)}
 
 
 def inline_fonts(t):
