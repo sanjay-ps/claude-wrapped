@@ -171,8 +171,8 @@ b{font-weight:600;color:var(--fg)}
 /* the last screen in two more shapes: square for most feeds, wide (16:9) for LinkedIn and X */
 .stage.r-square{width:min(100vw,100vh);aspect-ratio:1}.stage.r-wide{width:min(100vw,177.78vh);aspect-ratio:16/9}
 .r-square .body{left:6cqw;right:6cqw;top:5.5cqw}
-.r-square .eb{margin-bottom:2.2cqw}
-.r-square h2{font-size:7cqw}.r-square h2 br{display:none}
+.r-square .eb{margin-bottom:2.2cqw;font-size:2cqw}
+.r-square h2{font-size:7cqw;white-space:nowrap;max-width:100%;overflow:hidden}.r-square h2 br{display:none}
 .r-square .haiku{margin-top:2cqw;font-size:2cqw;padding-left:2.2cqw}
 .r-square .bento{grid-auto-rows:11cqw;gap:1.5cqw;margin-top:3.4cqw}
 .r-square .bt{padding:1.7cqw 2.2cqw;border-radius:2.6cqw}.r-square .bt>span{font-size:1.6cqw}
@@ -240,7 +240,7 @@ var S = /*STORY*/;
   if (STILL && /^(square|wide)$/.test(Q.get('ratio'))) stage.classList.add('r-' + Q.get('ratio'));
   $('slides').innerHTML = list.map(section).join('');
   $('bar').innerHTML = list.map(function () { return '<i><b></b></i>'; }).join('');
-  reels(document); document.fonts.ready.then(function () { snug(document); fit(document); });
+  reels(document); ready().then(function () { snug(document); fit(document); });
   var slides = [].slice.call(document.querySelectorAll('.slide')), fills = [].slice.call(document.querySelectorAll('.bar b'));
   var cur = -1, t0 = 0, paused = false, locked = false, ended = false, audio = null, master = null, muted = false, timer = 0;
   var SIZES = { story: [1080, 1920], square: [1080, 1080], wide: [1920, 1080] }, faces = null, shot = null, shotUrl = '', sheetAt = 0, sheetWas = false, asked = 0, offered = false, saver = null;
@@ -298,14 +298,18 @@ var S = /*STORY*/;
         return '<span class="od"><span class="odr" style="--to:' + to + ';--k:' + i + '">' + r + '</span></span>';
       }).join(''); });
   }
+  function ready() {  // numbers are measured, so the fonts must be in first; fonts.ready alone can resolve before they start loading
+    var want = ['400 1em "Space Grotesk"', '600 1em "Space Grotesk"', '700 1em "Space Grotesk"', '500 1em "JetBrains Mono"'];
+    return Promise.all(want.map(function (f) { return document.fonts.load(f, '0123456789'); })).then(function () { return document.fonts.ready; }, function () { return document.fonts.ready; });
+  }
   function snug(root) {  // each digit reel takes its own digit's width, so "71.7B" has no gaps
     root.querySelectorAll('.od').forEach(function (od) {
       var m = document.createElement('span'); m.textContent = od.firstChild.lastChild.textContent; m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre';
       od.parentNode.appendChild(m); od.style.width = (m.getBoundingClientRect().width / parseFloat(getComputedStyle(od).fontSize)) + 'em'; m.remove();
     });
   }
-  function fit(root) {
-    root.querySelectorAll('.num,.bt b,.tile b').forEach(function (b) { b.style.fontSize = ''; var fs = parseFloat(getComputedStyle(b).fontSize), n = 0;
+  function fit(root) {  // big numbers, tile values and the square's title (a long name) shrink until they fit
+    root.querySelectorAll('.num,.bt b,.tile b,.r-square h2').forEach(function (b) { b.style.fontSize = ''; var fs = parseFloat(getComputedStyle(b).fontSize), n = 0;
       while (b.scrollWidth > b.clientWidth + 1 && n++ < 40) { fs *= .95; b.style.fontSize = fs + 'px'; } });
   }
 

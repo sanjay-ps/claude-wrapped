@@ -201,12 +201,17 @@ def finale(s, who, ranked):
     a, h = s['all_usage'], s['human']; pk = s['peak_slot']; sm = a['sessions_by_month']
     big = max(sm, key=sm.get) if sm else None
     phrase = s['top_phrases'][0][0] if s['top_phrases'] else None
-    tiles = [[compact(a['tokens']['total']), 'tokens', 'l', 'hot'], [ranked[0][0].replace('The ', ''), 'your type', 'w', 'dark'],
-             [f"{h['prompts']:,}", 'prompts', 's'], [f"{a['sessions']:,}", 'sessions', 's'], [str(a['active_days']), 'days', 's'], [str(a['longest_streak']['days']), 'day streak', 's'],
-             [f"“{phrase}”" if phrase else s['uses'][0]['name'], 'catchphrase' if phrase else 'top use', 'w'], [f"{s['lines_written']:,}", 'lines', 'w'],
-             [f"{pk['weekday'][:3]} {hour(pk['hour'])}", 'peak hour', 'w'], [s['uses'][0]['name'] if phrase else s['models']['families'][0]['name'], 'top use' if phrase else 'top model', 'w'],
-             [MONTHS[int(big[5:]) - 1] if big else '—', 'busiest month', 's'], [pct(a['tokens']['cache_hit_rate']), 'from cache', 's']]
-    return {'kind': 'bento', 'id': 'finale', 'seconds': 12, 'mood': 'ivory', 'eyebrow': f"{who} · {s['year']}", 'title': 'Your whole ==year==.',
+    model = s['models']['top'][0]['name'] if s['models']['top'] else None
+    tiles = [[compact(a['tokens']['total']), 'tokens', 'l', 'hot'], [ranked[0][0].replace('The ', ''), 'your type', 'w', 'dark']]
+    tiles += [[model, 'top model', 'w']] if model else []  # beside the tokens and the type, at the top
+    tiles += [[f"{h['prompts']:,}", 'prompts', 's'], [f"{a['sessions']:,}", 'sessions', 's'], [str(a['active_days']), 'days', 's'], [str(a['longest_streak']['days']), 'day streak', 's']]
+    tiles += [[f"“{phrase}”", 'catchphrase', 'w']] if phrase else []
+    tiles += [[f"{s['lines_written']:,}", 'lines', 'w'], [f"{pk['weekday'][:3]} {hour(pk['hour'])}", 'peak hour', 'w'], [s['uses'][0]['name'], 'top use', 'w']]
+    extra = [[MONTHS[int(big[5:]) - 1] if big else '—', 'busiest month', 's'], [pct(a['tokens']['cache_hit_rate']), 'from cache', 's'],
+             [f"{h['hours_with_claude']:,}h", 'hours', 's'], [f"{h['questions']:,}", 'questions', 's']]
+    while cells(tiles) < 20 and extra: tiles.append(extra.pop(0))  # 20 cells: five full rows of four, which the square and wide shapes need
+    whose = 'Your' if who == 'You' else f"{who}’s"
+    return {'kind': 'bento', 'id': 'finale', 'seconds': 12, 'mood': 'ivory', 'eyebrow': f"Claude Wrapped · {s['year']}", 'title': f"{whose} whole ==year==.",
             'haiku': 'Ask, and Claude replies.\nA whole year of “let me check.”\nShip it, then once more.', 'tiles': tiles}
 
 
@@ -220,6 +225,7 @@ def delta(now, before, prev, days=False):
     if r >= 1.5: return f"▲ {r:.1f}× vs {y}"
     return f"{'▲' if r >= 1 else '▼'} {abs(round((r - 1) * 100))}% vs {y}"
 
+def cells(tiles): return sum({'s': 1, 'w': 2, 'l': 4}[t[2]] for t in tiles)
 def use(s, name): return next((u['share'] for u in s['uses'] if u['name'] == name), 0)
 def book(words):
     best = [b for b in BOOKS if b[0] <= words]

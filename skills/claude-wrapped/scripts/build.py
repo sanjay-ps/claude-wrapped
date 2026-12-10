@@ -3,13 +3,15 @@
 Writes out_dir/index.html: one self-contained file. Its fonts (Space Grotesk and JetBrains Mono, both SIL OFL) are put
 inside it, fetched from Google Fonts once and cached, so the page works offline and the images it makes keep their type.
 Offline on the first run, the page links Google Fonts instead. The music is made in the page.
-Writes out_dir/publish.txt: the files that may go into a shared page."""
-import base64, json, pathlib, re, sys, urllib.request
+Writes out_dir/publish.txt: the files that may go into a shared page.
+Writes out_dir/link.txt: a link that opens the story in the viewer on any device. It holds the whole story."""
+import base64, json, pathlib, re, sys, urllib.request, zlib
 
 KINDS = {'cover', 'stat', 'months', 'heatmap', 'clock', 'uses', 'terminal', 'quote', 'facts', 'profile', 'bento'}
 MOODS = {'ivory', 'sand', 'clay', 'ember'}
 SPARKS = {'tr', 'bl', 'c'}
 HERE = pathlib.Path(__file__).parent.parent
+SITE = 'https://claudewrapped.pages.dev/'  # the viewer that opens a story link
 FONT_CACHE = pathlib.Path.home() / '.cache/claude-wrapped/fonts.css'
 BROWSER = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'}  # Google sends woff2 to browsers
 
@@ -23,7 +25,10 @@ def main():
     t = inline_fonts(t)
     (out / 'index.html').write_text(t.replace('/*STORY*/', json.dumps(story, ensure_ascii=False).replace('<', '\\u003c')))
     (out / 'publish.txt').write_text('index.html\n')
+    url = link(story)
+    (out / 'link.txt').write_text(url + '\n')
     print('built', out / 'index.html', len(story['slides']), 'screens')
+    print('link:', url)
 
 
 def check(story):
@@ -34,6 +39,13 @@ def check(story):
         if s.get('mood', 'ivory') not in MOODS: sys.exit(f"'{s['id']}': mood must be one of {sorted(MOODS)}")
         if s.get('spark') and s['spark'] not in SPARKS: sys.exit(f"'{s['id']}': spark must be one of {sorted(SPARKS)}")
         if s.get('seconds', 6) % 2: sys.exit(f"'{s['id']}': use an even number of seconds")
+
+
+def link(story):
+    """The story after #s=, never ?s=: text after # stays on the viewer's device and never reaches the server."""
+    raw = json.dumps(story, ensure_ascii=False, separators=(',', ':')).encode()
+    z = zlib.compressobj(9, zlib.DEFLATED, -15)  # raw deflate: what the viewer's DecompressionStream('deflate-raw') reads
+    return SITE + 'w/#s=' + base64.urlsafe_b64encode(z.compress(raw) + z.flush()).decode().rstrip('=')
 
 
 def inline_fonts(t):

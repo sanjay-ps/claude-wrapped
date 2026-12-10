@@ -754,8 +754,8 @@
    "id": "finale",
    "seconds": 12,
    "mood": "ivory",
-   "eyebrow": "Alex · 2026",
-   "title": "Your whole ==year==.",
+   "eyebrow": "Claude Wrapped · 2026",
+   "title": "Alex’s whole ==year==.",
    "haiku": "Make it simpler, please.\nRun the tests, then ship it, Claude.\nLet me check. It’s done.",
    "tiles": [
     [
@@ -769,6 +769,11 @@
      "your type",
      "w",
      "dark"
+    ],
+    [
+     "Opus 5.5",
+     "top model",
+     "w"
     ],
     [
      "4,218",
@@ -809,16 +814,6 @@
      "Building",
      "top use",
      "w"
-    ],
-    [
-     "Oct",
-     "busiest month",
-     "s"
-    ],
-    [
-     "96%",
-     "from cache",
-     "s"
     ]
    ]
   }

@@ -11,6 +11,7 @@ A vertical story of one person's year with Claude Code, told by Claude. It ends 
 - `site/share/wrapped-story.png` (1080×1920), `wrapped-square.png` (1080×1080) and `wrapped-wide.png` (1920×1080): the last screen, ready to post. Square suits most feeds; wide suits LinkedIn and X.
 - `site/share/claude-wrapped.mp4`: the same story as a 1080×1920 video
 - `site/share/collage.png`: every screen in one image, plus one PNG per screen
+- `site/link.txt`: a link that opens the story in the viewer on any device, with the whole story inside it
 
 `SKILL` below is this skill's folder. Work in a folder named `claude-wrapped`, outside any repo (if it sits inside one, add it to `.git/info/exclude`: `private/` holds everything the person typed).
 
@@ -43,9 +44,10 @@ Totals (tokens, sessions, days, months) come from the cache plus the logs after 
 4. **Privacy check.** Most people use Claude for work. Show every quote, repeated prompt, fact and the first prompt before building. Remove anything that names a company, client, product, repo, person, ticket, file or code, even if the filter let it through. Never add repo or project names, languages or file types.
 5. **Build.** `python3 SKILL/scripts/build.py claude-wrapped/story.json claude-wrapped/site`.
 6. **Render the images.** `node SKILL/scripts/render.cjs claude-wrapped/site` (pass `PLAYWRIGHT=<work folder>/node_modules/playwright`). It writes one PNG per screen, the collage, and the last screen in three shapes (`wrapped-story`, `wrapped-square`, `wrapped-wide`). Look at every PNG in `site/share/`: fix clipped words, overlaps with the footer and empty cards, then rebuild. The square and wide shapes have less room: keep the finale's title to one line and the haiku's lines short.
-7. **Confirm, then record.** Send `share/collage.png` and wait for the person's OK. Recording runs in real time and starts over after any change. Then `node SKILL/scripts/render.cjs claude-wrapped/site --video` (also needs `npx playwright install ffmpeg`).
-8. **Offer a link**, and publish only after a clear yes: `site/index.html` as a new claude.ai artifact with the story's title. It starts private. Then declare the `downloads` capability, so Save image works there; a claude.ai link refuses Web Share, so the page hides its Share button and offers Save.
-9. **Clean up.** Offer to delete `private`. Never publish anything from it.
+7. **Offer the viewer link.** `build.py` wrote it to `site/link.txt` and printed it. It opens the story on any phone or computer, with nothing to host. Tell the person plainly that the link holds the whole story: anyone who has it can see every screen. Share it, or paste it anywhere outside this chat, only after a clear yes. The story sits after `#`, so opening the link never sends it to the server. After any change to `story.json`, build again: the link changes too.
+8. **Confirm, then record.** Send `share/collage.png` and wait for the person's OK. Recording runs in real time and starts over after any change. Then `node SKILL/scripts/render.cjs claude-wrapped/site --video` (also needs `npx playwright install ffmpeg`).
+9. **Offer a claude.ai page**, and publish only after a clear yes: `site/index.html` as a new claude.ai artifact with the story's title. It starts private. Then declare the `downloads` capability, so Save image works there; a claude.ai link refuses Web Share, so the page hides its Share button and offers Save.
+10. **Clean up.** Offer to delete `private`. Never publish anything from it.
 
 ## The story
 
