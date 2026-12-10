@@ -229,9 +229,8 @@ b{font-weight:600;color:var(--fg)}
 .psign{position:absolute;z-index:7;left:50%;top:50%;width:18cqw;height:18cqw;margin:-9cqw 0 0 -9cqw;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,19,.45);pointer-events:none;animation:sign .7s var(--ease) forwards}
 .psign svg{width:7cqw;height:7cqw}
 @keyframes sign{0%{transform:scale(.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
-/* shared images say whose and what: "Alex · Claude Code Wrapped 2026" (on the whole-year card it takes the eyebrow's place) */
-.stamp{position:absolute;z-index:6;top:6.4cqw;left:8cqw;right:8cqw;display:flex;align-items:center;gap:1.4cqw;margin:0;font:600 2.4cqw/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);pointer-events:none}
-.stamp .spark{width:2.8cqw;color:var(--big)}
+/* shared images say whose and what, just above the footer: "Alex · Claude Code Wrapped 2026" (not on the whole-year card) */
+.stamp{position:absolute;z-index:6;bottom:15.4cqw;left:6cqw;right:6cqw;display:flex;justify-content:center;align-items:center;gap:1.4cqw;margin:0;font:600 2.4cqw/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);pointer-events:none}
 .still .bar,.still .btns,.rec .btns{display:none}
 .still *,.still *::before{animation:none!important;transition:none!important}
 .paused *{animation-play-state:paused!important}
@@ -330,13 +329,11 @@ var S = /*STORY*/;
     if (audio) paused ? audio.suspend() : audio.resume();
     stage.classList.toggle('paused', !!paused); icons(); }
   function toggle() { locked = !locked; pause(locked); }
-  function stamp(root) {
-    var words = spark() + e((S.who ? S.who + ' · ' : '') + 'Claude Code Wrapped ' + (S.year || ''));
-    [].forEach.call(root.querySelectorAll('.slide'), function (sl) {
-      var eb = sl.querySelector('.bento') && sl.querySelector('.eb');
-      if (eb) eb.innerHTML = words; else sl.insertAdjacentHTML('beforeend', '<p class="stamp">' + words + '</p>');
-    });
+  function stamp(root) {  // not on the whole-year card: its title already says whose year it is
+    var words = e((S.who ? S.who + ' · ' : '') + 'Claude Code Wrapped ' + (S.year || ''));
+    [].forEach.call(root.querySelectorAll('.slide'), function (sl) { if (!sl.querySelector('.bento')) sl.insertAdjacentHTML('beforeend', '<p class="stamp">' + words + '</p>'); });
   }
+
   function ripple(x, y) { var d = document.createElement('span'); d.className = 'tap'; d.style.left = x + 'px'; d.style.top = y + 'px'; stage.appendChild(d); setTimeout(function () { d.remove(); }, 600); }
   function sign(paused) {
     var d = document.createElement('div'); d.className = 'psign';  // not .sign: the quote screen's signature line uses that
