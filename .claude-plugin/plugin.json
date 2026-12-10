@@ -1,0 +1,18 @@
+{
+  "name": "wrapped",
+  "version": "1.0.0",
+  "description": "Your year with Claude Code as a Spotify-Wrapped-style story in Claude's colours: prompts, habits, top uses, your voice, Claude's catchphrases, fun facts, tokens, models and your Claude type. Makes an HTML story with music, share images, a collage and a video. Nothing about repos or code is shown.",
+  "author": {
+    "name": "Sanjay",
+    "email": "sanjwhy@gmail.com"
+  },
+  "homepage": "https://github.com/sanjay-ps/claude-wrapped",
+  "repository": "https://github.com/sanjay-ps/claude-wrapped",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "wrapped",
+    "year-in-review",
+    "stats"
+  ]
+}

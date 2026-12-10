@@ -1,0 +1,826 @@
+{
+ "title": "Alex's Claude Wrapped 2026",
+ "who": "Alex",
+ "year": "2026",
+ "repo": "https://github.com/sanjay-ps/claude-wrapped",
+ "slides": [
+  {
+   "kind": "cover",
+   "id": "start",
+   "seconds": 6,
+   "mood": "clay",
+   "spark": "tr",
+   "eyebrow": "Claude Wrapped · 2026",
+   "title": "Alex,\nyour year\nwith ==Claude==",
+   "text": "Your *2nd year* with Claude. Here is how it went."
+  },
+  {
+   "kind": "stat",
+   "id": "prompts",
+   "seconds": 6,
+   "mood": "ivory",
+   "spark": "bl",
+   "eyebrow": "Prompts",
+   "number": "4,218",
+   "unit": "prompts sent",
+   "delta": "▲ 2.8× vs 2025",
+   "text": "*63,410* words in all: more words than *The Great Gatsby*."
+  },
+  {
+   "kind": "months",
+   "id": "sessions",
+   "seconds": 8,
+   "mood": "sand",
+   "eyebrow": "Sessions",
+   "title": "==938 sessions==.\nThen ==October== happened.",
+   "delta": "▲ 47% vs 2025",
+   "bars": [
+    [
+     "Jan",
+     76,
+     "76"
+    ],
+    [
+     "Feb",
+     48,
+     "48"
+    ],
+    [
+     "Mar",
+     87,
+     "87"
+    ],
+    [
+     "Apr",
+     84,
+     "84"
+    ],
+    [
+     "May",
+     90,
+     "90"
+    ],
+    [
+     "Jun",
+     82,
+     "82"
+    ],
+    [
+     "Jul",
+     52,
+     "52"
+    ],
+    [
+     "Aug",
+     75,
+     "75"
+    ],
+    [
+     "Sep",
+     85,
+     "85"
+    ],
+    [
+     "Oct",
+     121,
+     "121"
+    ],
+    [
+     "Nov",
+     110,
+     "110"
+    ],
+    [
+     "Dec",
+     28,
+     "28"
+    ]
+   ],
+   "text": "About *5* on every day you showed up. *121* in October alone."
+  },
+  {
+   "kind": "heatmap",
+   "id": "days",
+   "seconds": 8,
+   "mood": "ivory",
+   "eyebrow": "Every day",
+   "title": "==184 days==\nwith Claude.",
+   "delta": "▲ 63 more days than 2025",
+   "days": {
+    "2026-01-08": 214,
+    "2026-01-09": 637,
+    "2026-01-10": 606,
+    "2026-01-12": 289,
+    "2026-01-14": 280,
+    "2026-01-19": 1011,
+    "2026-01-20": 340,
+    "2026-01-22": 759,
+    "2026-01-23": 634,
+    "2026-01-24": 233,
+    "2026-01-26": 707,
+    "2026-01-27": 1646,
+    "2026-01-28": 707,
+    "2026-02-02": 425,
+    "2026-02-03": 594,
+    "2026-02-12": 555,
+    "2026-02-13": 1083,
+    "2026-02-16": 422,
+    "2026-02-17": 573,
+    "2026-02-18": 362,
+    "2026-02-19": 535,
+    "2026-02-23": 525,
+    "2026-02-26": 389,
+    "2026-02-27": 579,
+    "2026-03-01": 527,
+    "2026-03-05": 874,
+    "2026-03-06": 500,
+    "2026-03-07": 697,
+    "2026-03-08": 420,
+    "2026-03-09": 521,
+    "2026-03-12": 407,
+    "2026-03-13": 590,
+    "2026-03-14": 482,
+    "2026-03-16": 622,
+    "2026-03-17": 214,
+    "2026-03-23": 1095,
+    "2026-03-25": 132,
+    "2026-03-31": 619,
+    "2026-04-01": 306,
+    "2026-04-02": 254,
+    "2026-04-06": 424,
+    "2026-04-07": 2166,
+    "2026-04-09": 1320,
+    "2026-04-10": 3759,
+    "2026-04-13": 253,
+    "2026-04-15": 89,
+    "2026-04-17": 382,
+    "2026-04-20": 772,
+    "2026-04-21": 908,
+    "2026-04-22": 404,
+    "2026-04-23": 315,
+    "2026-04-24": 546,
+    "2026-04-27": 1475,
+    "2026-04-28": 1426,
+    "2026-04-29": 616,
+    "2026-04-30": 873,
+    "2026-05-01": 1014,
+    "2026-05-04": 834,
+    "2026-05-05": 420,
+    "2026-05-07": 784,
+    "2026-05-11": 626,
+    "2026-05-12": 642,
+    "2026-05-18": 393,
+    "2026-05-19": 337,
+    "2026-05-20": 1349,
+    "2026-05-22": 1158,
+    "2026-05-23": 490,
+    "2026-05-26": 520,
+    "2026-05-27": 380,
+    "2026-05-29": 664,
+    "2026-05-30": 379,
+    "2026-06-01": 892,
+    "2026-06-02": 243,
+    "2026-06-04": 767,
+    "2026-06-05": 553,
+    "2026-06-09": 1192,
+    "2026-06-10": 1267,
+    "2026-06-11": 268,
+    "2026-06-12": 372,
+    "2026-06-13": 385,
+    "2026-06-16": 601,
+    "2026-06-17": 642,
+    "2026-06-18": 1072,
+    "2026-06-19": 1061,
+    "2026-06-23": 1931,
+    "2026-06-25": 509,
+    "2026-06-26": 445,
+    "2026-06-27": 768,
+    "2026-06-29": 572,
+    "2026-06-30": 443,
+    "2026-07-01": 477,
+    "2026-07-03": 604,
+    "2026-07-05": 540,
+    "2026-07-06": 462,
+    "2026-07-13": 162,
+    "2026-07-15": 984,
+    "2026-07-17": 632,
+    "2026-07-26": 333,
+    "2026-07-27": 1316,
+    "2026-07-31": 1006,
+    "2026-08-03": 833,
+    "2026-08-04": 246,
+    "2026-08-05": 595,
+    "2026-08-06": 1354,
+    "2026-08-09": 370,
+    "2026-08-11": 645,
+    "2026-08-12": 291,
+    "2026-08-17": 578,
+    "2026-08-19": 240,
+    "2026-08-24": 1076,
+    "2026-08-26": 1016,
+    "2026-08-27": 1177,
+    "2026-09-01": 592,
+    "2026-09-02": 342,
+    "2026-09-03": 2993,
+    "2026-09-04": 1077,
+    "2026-09-08": 468,
+    "2026-09-09": 974,
+    "2026-09-11": 367,
+    "2026-09-12": 2853,
+    "2026-09-14": 763,
+    "2026-09-16": 1250,
+    "2026-09-17": 290,
+    "2026-09-18": 271,
+    "2026-09-21": 378,
+    "2026-09-22": 400,
+    "2026-09-23": 1381,
+    "2026-09-24": 566,
+    "2026-09-25": 317,
+    "2026-09-26": 419,
+    "2026-09-30": 499,
+    "2026-10-01": 806,
+    "2026-10-02": 972,
+    "2026-10-04": 703,
+    "2026-10-05": 287,
+    "2026-10-06": 2086,
+    "2026-10-07": 413,
+    "2026-10-09": 720,
+    "2026-10-10": 1035,
+    "2026-10-12": 1835,
+    "2026-10-13": 1017,
+    "2026-10-14": 1194,
+    "2026-10-15": 477,
+    "2026-10-16": 1022,
+    "2026-10-18": 1069,
+    "2026-10-19": 359,
+    "2026-10-20": 2044,
+    "2026-10-21": 1305,
+    "2026-10-22": 957,
+    "2026-10-23": 454,
+    "2026-10-25": 466,
+    "2026-10-26": 1217,
+    "2026-10-27": 1583,
+    "2026-10-28": 1944,
+    "2026-10-29": 674,
+    "2026-10-30": 957,
+    "2026-10-31": 746,
+    "2026-11-02": 837,
+    "2026-11-04": 327,
+    "2026-11-05": 1867,
+    "2026-11-06": 788,
+    "2026-11-08": 602,
+    "2026-11-09": 1726,
+    "2026-11-10": 921,
+    "2026-11-12": 248,
+    "2026-11-13": 591,
+    "2026-11-15": 1723,
+    "2026-11-16": 1791,
+    "2026-11-17": 405,
+    "2026-11-18": 533,
+    "2026-11-20": 614,
+    "2026-11-23": 3168,
+    "2026-11-24": 1968,
+    "2026-11-25": 719,
+    "2026-11-26": 561,
+    "2026-11-27": 729,
+    "2026-11-28": 1043,
+    "2026-11-30": 957,
+    "2026-12-01": 602,
+    "2026-12-02": 1960,
+    "2026-12-04": 589,
+    "2026-12-07": 682,
+    "2026-12-08": 2459,
+    "2026-12-09": 972
+   },
+   "text": "That is *55%* of the days since your first one. Longest run: *19 days* in a row."
+  },
+  {
+   "kind": "clock",
+   "id": "hours",
+   "seconds": 8,
+   "mood": "ember",
+   "eyebrow": "Your hours",
+   "title": "You found your hour:\n==Wednesdays, 3pm==.",
+   "grid": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     6,
+     9,
+     13,
+     16,
+     17,
+     29,
+     21,
+     27,
+     17,
+     9,
+     12,
+     18,
+     8,
+     6,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     6,
+     15,
+     13,
+     10,
+     12,
+     27,
+     24,
+     13,
+     12,
+     10,
+     10,
+     15,
+     8,
+     4,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     11,
+     12,
+     13,
+     14,
+     12,
+     13,
+     47,
+     19,
+     22,
+     11,
+     13,
+     13,
+     8,
+     3,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     10,
+     9,
+     17,
+     14,
+     21,
+     16,
+     16,
+     28,
+     24,
+     11,
+     6,
+     18,
+     10,
+     7,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     7,
+     14,
+     16,
+     8,
+     12,
+     25,
+     31,
+     13,
+     18,
+     14,
+     6,
+     17,
+     8,
+     6,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     4,
+     5,
+     4,
+     5,
+     3,
+     2,
+     2,
+     2,
+     2,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     4,
+     6,
+     3,
+     5,
+     4,
+     8,
+     5,
+     6,
+     3,
+     1,
+     4,
+     4,
+     0,
+     0
+    ]
+   ],
+   "text": "Your Claude day: *47%* afternoon, 33% evening. And *61* prompts after midnight, now and then."
+  },
+  {
+   "kind": "uses",
+   "id": "uses",
+   "seconds": 8,
+   "mood": "sand",
+   "eyebrow": "What you use Claude for",
+   "title": "Your top ==3 uses==.",
+   "rows": [
+    [
+     "Building",
+     "adding and creating things",
+     31
+    ],
+    [
+     "Fixing",
+     "chasing bugs and errors",
+     24
+    ],
+    [
+     "Testing",
+     "checking it really works",
+     17
+    ]
+   ],
+   "text": "Share of your prompts. One prompt can do more than one thing."
+  },
+  {
+   "kind": "terminal",
+   "id": "toolbox",
+   "seconds": 8,
+   "mood": "ember",
+   "eyebrow": "Claude’s toolbox",
+   "title": "Claude ran\n==41,870 commands==.",
+   "window": "claude — commands",
+   "rows": [
+    [
+     "git",
+     "9,840"
+    ],
+    [
+     "npm",
+     "7,120"
+    ],
+    [
+     "grep",
+     "6,930"
+    ],
+    [
+     "ls",
+     "4,410"
+    ],
+    [
+     "cat",
+     "3,380"
+    ],
+    [
+     "pytest",
+     "2,210"
+    ]
+   ],
+   "text": "*git* alone: 9,840 times. About 10 commands for every prompt."
+  },
+  {
+   "kind": "stat",
+   "id": "lines",
+   "seconds": 6,
+   "mood": "ivory",
+   "spark": "bl",
+   "eyebrow": "Lines written",
+   "number": "86,240",
+   "unit": "lines Claude wrote with you",
+   "delta": "▲ 2.8× vs 2025",
+   "text": "Printed, that is about *1,725 pages*: a stack 17 cm tall. And 21,730 lines cleared away."
+  },
+  {
+   "kind": "terminal",
+   "id": "on-repeat",
+   "seconds": 8,
+   "mood": "ember",
+   "spark": "bl",
+   "eyebrow": "Your voice · on repeat",
+   "title": "Some things you said\n==again and again==.",
+   "window": "claude — history",
+   "rows": [
+    [
+     "make it simpler",
+     "×142"
+    ],
+    [
+     "looks good, ship it",
+     "×96"
+    ],
+    [
+     "run the tests",
+     "×71"
+    ],
+    [
+     "try again",
+     "×58"
+    ],
+    [
+     "why",
+     "×44"
+    ],
+    [
+     "continue",
+     "×39"
+    ],
+    [
+     "explain like i am new here",
+     "×27"
+    ],
+    [
+     "hi",
+     "×22"
+    ]
+   ],
+   "text": "These 8 lines alone: *499* prompts, 12% of everything you typed."
+  },
+  {
+   "kind": "quote",
+   "id": "catchphrase",
+   "seconds": 6,
+   "mood": "clay",
+   "spark": "c",
+   "eyebrow": "Your voice · catchphrase",
+   "quote": "Make it simpler.",
+   "text": "*318* times: about 2 on every day you worked.",
+   "sign": "Your catchphrase"
+  },
+  {
+   "kind": "terminal",
+   "id": "claude-voice",
+   "seconds": 8,
+   "mood": "ember",
+   "spark": "tr",
+   "eyebrow": "Claude’s voice · on repeat",
+   "title": "And Claude had\nits own ==catchphrases==.",
+   "window": "claude — replies",
+   "rows": [
+    [
+     "Let me…",
+     "×2,140"
+    ],
+    [
+     "You’re absolutely right",
+     "×41"
+    ],
+    [
+     "Perfect!",
+     "×37"
+    ],
+    [
+     "Good catch",
+     "×18"
+    ]
+   ],
+   "text": "Claude said “let me…” *2,140* times. It does like to narrate."
+  },
+  {
+   "kind": "facts",
+   "id": "fun-facts",
+   "seconds": 8,
+   "mood": "sand",
+   "eyebrow": "Fun facts",
+   "title": "A few ==fun facts==.",
+   "tiles": [
+    [
+     "31",
+     "times you just said “hi” or “hey”"
+    ],
+    [
+     "2:00",
+     "you were back the minute your usage limit reset at 2pm"
+    ],
+    [
+     "412",
+     "words in your longest prompt. 164 prompts were one word."
+    ],
+    [
+     "261",
+     "thank-yous all year, against 388 pleases"
+    ]
+   ],
+   "text": "Your busiest day was a *Wednesday*."
+  },
+  {
+   "kind": "stat",
+   "id": "tokens",
+   "seconds": 8,
+   "mood": "ember",
+   "spark": "tr",
+   "eyebrow": "The big number",
+   "number": "24.9B",
+   "unit": "tokens",
+   "delta": "▲ 3.6× vs 2025",
+   "text": "Claude’s replies alone would fill about *1,500* novels. Reading what it read would take a person *141 years*, nonstop.",
+   "note": "Cache read 23.8B · cache write 912M · output 184M · input 21.4M"
+  },
+  {
+   "kind": "uses",
+   "id": "models",
+   "seconds": 8,
+   "mood": "sand",
+   "eyebrow": "Models · 9 in all",
+   "title": "==Opus== did the\nheavy lifting.",
+   "rows": [
+    [
+     "Opus 5.5",
+     "11.5B tokens",
+     46
+    ],
+    [
+     "Sonnet 5.5",
+     "6.7B tokens",
+     27
+    ],
+    [
+     "Opus 5",
+     "3.5B tokens",
+     14
+    ]
+   ],
+   "families": [
+    [
+     "Opus",
+     60,
+     "#D97757"
+    ],
+    [
+     "Sonnet",
+     31,
+     "#6A9BCC"
+    ],
+    [
+     "Fable",
+     6,
+     "#141413"
+    ],
+    [
+     "Haiku",
+     3,
+     "#788C5D"
+    ]
+   ],
+   "mention": "Special mention: *Fable 5*, 1.5B tokens"
+  },
+  {
+   "kind": "profile",
+   "id": "type",
+   "seconds": 8,
+   "mood": "clay",
+   "spark": "tr",
+   "eyebrow": "Your Claude type",
+   "name": "The Builder",
+   "text": "You come to Claude to make things: 31% of your prompts start something new. And when it breaks, you are already in it, tests running.",
+   "tags": [
+    "31% building",
+    "24% fixing",
+    "23 actions per prompt"
+   ]
+  },
+  {
+   "kind": "bento",
+   "id": "finale",
+   "seconds": 12,
+   "mood": "ivory",
+   "eyebrow": "Alex · 2026",
+   "title": "Your whole ==year==.",
+   "haiku": "Make it simpler, please.\nRun the tests, then ship it, Claude.\nLet me check. It’s done.",
+   "tiles": [
+    [
+     "24.9B",
+     "tokens",
+     "l",
+     "hot"
+    ],
+    [
+     "Builder",
+     "your type",
+     "w",
+     "dark"
+    ],
+    [
+     "4,218",
+     "prompts",
+     "s"
+    ],
+    [
+     "938",
+     "sessions",
+     "s"
+    ],
+    [
+     "184",
+     "days",
+     "s"
+    ],
+    [
+     "19",
+     "day streak",
+     "s"
+    ],
+    [
+     "“make it simpler”",
+     "catchphrase",
+     "w"
+    ],
+    [
+     "86,240",
+     "lines",
+     "w"
+    ],
+    [
+     "Wed 3pm",
+     "peak hour",
+     "w"
+    ],
+    [
+     "Building",
+     "top use",
+     "w"
+    ],
+    [
+     "Oct",
+     "busiest month",
+     "s"
+    ],
+    [
+     "96%",
+     "from cache",
+     "s"
+    ]
+   ]
+  }
+ ]
+}

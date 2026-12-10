@@ -1,0 +1,15 @@
+{
+  "name": "claude-wrapped",
+  "owner": {
+    "name": "Sanjay",
+    "email": "sanjwhy@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "wrapped",
+      "source": "./",
+      "description": "Your year with Claude Code as a Spotify-Wrapped-style story."
+    }
+  ],
+  "description": "Your year with Claude Code as a Spotify-Wrapped-style story."
+}
