@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Build the Claude Wrapped page. Usage: build.py story.json out_dir
+"""Build the Claude Wrapped page. Usage: build.py story.json out_dir [--short]
 Writes out_dir/index.html: one self-contained file. Its fonts (Space Grotesk and JetBrains Mono, both SIL OFL) are put
 inside it, fetched from Google Fonts once and cached, so the page works offline and the images it makes keep their type.
 Offline on the first run, the page links Google Fonts instead. The music is made in the page.
 Writes out_dir/publish.txt: the files that may go into a shared page.
-Writes out_dir/link.txt: a link that opens the story in the viewer on any device. It holds the whole story."""
+Writes out_dir/link.txt: a link that opens the story in the viewer on any device. It holds the whole story.
+--short (only after the person says yes: it sends their story to the site) saves the story on the site for a short
+link (/s/<id>, kept 400 days) and writes out_dir/qr.png for it. The long link is too long for a QR code."""
 import base64, json, pathlib, re, sys, urllib.request, zlib
+import qr
 
 KINDS = {'cover', 'stat', 'months', 'heatmap', 'clock', 'uses', 'terminal', 'quote', 'facts', 'profile', 'bento', 'share'}
 MOODS = {'ivory', 'sand', 'clay', 'ember'}
@@ -24,12 +27,18 @@ def main():
     t = t.replace('<title>Claude Wrapped</title>', '<title>' + esc(story.get('title', 'Claude Wrapped')) + '</title>')
     t = inline_fonts(t)
     url = link(story)
-    page = dict(story, link=url)  # the page's Copy link button; the link itself holds the story without it
+    if '--short' in sys.argv:
+        try: url = short(url)
+        except Exception as err: print(f'short link not made ({err}): using the long link')
+    page = dict(story, link=url, site=SITE)  # site: the footer  # the page's Copy link button; the link itself holds the story without it
     (out / 'index.html').write_text(t.replace('/*STORY*/', json.dumps(page, ensure_ascii=False).replace('<', '\\u003c')))
     (out / 'publish.txt').write_text('index.html\n')
     (out / 'link.txt').write_text(url + '\n')
     print('built', out / 'index.html', len(story['slides']), 'screens')
     print('link:', url)
+    if '/s/' in url:
+        (out / 'qr.png').write_bytes(qr.png(qr.qr(url)))
+        print('qr:', out / 'qr.png')
 
 
 def check(story):
@@ -49,6 +58,15 @@ def link(story):
     raw = json.dumps(story, ensure_ascii=False, separators=(',', ':')).encode()
     z = zlib.compressobj(9, zlib.DEFLATED, -15)  # raw deflate: what the viewer's DecompressionStream('deflate-raw') reads
     return SITE + 'w/#s=' + base64.urlsafe_b64encode(z.compress(raw) + z.flush()).decode().rstrip('=')
+
+
+def short(url):
+    """Save the story on the site and return its short link; the same story always gets the same link."""
+    req = urllib.request.Request(SITE + 'api/share', data=url.split('#s=')[1].encode(), method='POST',
+                                 headers={'Content-Type': 'text/plain', 'User-Agent': 'claude-wrapped'})
+    got = json.load(urllib.request.urlopen(req, timeout=20))['url']
+    if not got.startswith(SITE + 's/'): raise ValueError(f'unexpected answer {got!r}')
+    return got
 
 
 def inline_fonts(t):

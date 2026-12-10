@@ -168,7 +168,7 @@ b{font-weight:600;color:var(--fg)}
 .logo{position:absolute;left:50%;bottom:5.4cqw;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:1.4cqw;padding:1.8cqw 3.4cqw;border-radius:99px;
   background:rgba(250,249,245,.92);color:#141413;font:600 2.6cqw/1 var(--mono);letter-spacing:.02em;box-shadow:0 1.4cqw 4cqw rgba(20,20,19,.15);white-space:nowrap}
 .logo .spark{width:3.4cqw;color:#D97757}
-.logo{text-decoration:none}.logo b{font-weight:600}.logo span{font-weight:400;color:rgba(20,20,19,.5)}
+.logo{text-decoration:none}.logo b{font-weight:600;color:#141413}.logo span{font-weight:400;color:rgba(20,20,19,.5)}
 /* the last screen in two more shapes: square for most feeds, wide (16:9) for LinkedIn and X */
 .stage.r-square{width:min(100vw,100vh);aspect-ratio:1}.stage.r-wide{width:min(100vw,177.78vh);aspect-ratio:16/9}
 .r-square .body{left:6cqw;right:6cqw;top:5.5cqw}
@@ -263,11 +263,11 @@ var S = /*STORY*/;
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), list = REC && S.reel ? cut(S) : S.slides;  // the video plays the reel: the key screens in 30 seconds
   var K = { cover: cover, stat: stat, months: months, heatmap: calendar, clock: clock, list: ranked, terminal: terminal, uses: uses, quote: quote, facts: facts, profile: profile, bento: bento, share: share };
-  var REPO = S.repo || 'https://github.com/sanjay-ps/claude-wrapped';
+  var HOME = S.site || 'https://claudewrapped.pages.dev/', HOST = HOME.replace(/^https?:\/\//, '').replace(/\/$/, '');  // the footer: the site, which links to the code
   var LINK = S.link || (/(^#|&)s=/.test(location.hash) || /^\/s\/\w+$/.test(location.pathname) ? location.href : '');  // build.py puts the link in the page; the viewer is opened from it
   var SHORT = /\/s\/\w+$/.test(LINK.split('#')[0]) ? LINK.split('#')[0] : '';  // a short link: the story is kept on the site, so the link stays short
   var FIN = list.reduce(function (f, s, i) { return s.kind === 'bento' ? i : f; }, list.length - 1);  // the whole-year card: the one drawn in three shapes
-  $('logo').href = REPO; $('logo').innerHTML = spark() + '<b>' + e(REPO.split('/').pop()) + '</b><span>' + e(REPO.replace(/^https?:\/\//, '').split('/').slice(0, 2).join('/')) + '</span>';
+  $('logo').href = HOME; $('logo').innerHTML = spark() + '<span><b>' + e(HOST.split('.')[0]) + '</b>' + e(HOST.slice(HOST.indexOf('.'))) + '</span>';
   if (STILL && /^(square|wide)$/.test(Q.get('ratio'))) stage.classList.add('r-' + Q.get('ratio'));
   $('slides').innerHTML = list.map(section).join('');
   $('bar').innerHTML = list.map(function () { return '<i><b></b></i>'; }).join('');
@@ -317,7 +317,7 @@ var S = /*STORY*/;
     $('shx').addEventListener('click', closeSheet);
     $('sheet').addEventListener('click', function (ev) { if (ev.target === $('sheet')) closeSheet(); });
     $('shr').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) make(b.getAttribute('data-r')); });
-    $('shgo').addEventListener('click', function () { if (shot) navigator.share({ files: [shot], title: S.title, text: 'My year with Claude, wrapped. ' + REPO }).catch(function () {}); });
+    $('shgo').addEventListener('click', function () { if (shot) navigator.share({ files: [shot], title: S.title, text: 'My year with Claude, wrapped. ' + HOME }).catch(function () {}); });
     $('shsave').addEventListener('click', saveShot);
     if (window.claude && claude.use) claude.use('downloads').then(function (d) { saver = d; $('shsave').hidden = !d; }, function () {});
     document.addEventListener('visibilitychange', function () { if (audio) document.hidden ? audio.suspend() : (!paused && audio.resume()); });

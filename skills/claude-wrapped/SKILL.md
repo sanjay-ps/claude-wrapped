@@ -7,7 +7,7 @@ description: Make a Claude Wrapped, a vertical Spotify-Wrapped-style story of yo
 
 A vertical story of one person's year with Claude Code, told by Claude. It ends in:
 
-- **The link** (`site/link.txt`): opens the whole story on any phone or computer, nothing to host. Give it first.
+- **The link** (`site/link.txt`): opens the whole story on any phone or computer, nothing to host. Give it first: a short link with a QR code (`site/qr.png`) if the person agrees to save the story on the site, the long link otherwise.
 - `site/index.html`: the story to tap through, with music. Its share button turns any screen into an image and shows the link, and a closing screen asks them to share.
 - `site/share/wrapped-story.png` (1080×1920), `wrapped-square.png` (1080×1080) and `wrapped-wide.png` (1920×1080): the whole-year card, ready to post. Square suits most feeds; wide suits LinkedIn and X.
 - `site/share/claude-wrapped.mp4`: a 30-second 1080×1920 video of the key screens, with music
@@ -21,7 +21,7 @@ This needs Claude Code on the person's own computer, because the data lives ther
 
 - **Required:** Python 3.
 - **For images and video:** Node, Google Chrome, ffmpeg, and `npm i playwright` in the work folder. Ask before installing anything.
-- **The skill uploads nothing.** Counting happens on this computer. `build.py` fetches the two fonts from Google Fonts once and puts them inside the page, so the page needs no network. The music and the share images are made in the page. The one upload is the page's Copy link button, and only when it is tapped (step 6).
+- **Nothing is uploaded without a yes.** Counting happens on this computer. `build.py` fetches the two fonts from Google Fonts once and puts them inside the page, so the page needs no network. The music and the share images are made in the page. The only uploads are the short link: after a yes in step 6, or when someone taps Copy link in the page.
 
 ## Where the numbers come from
 
@@ -43,7 +43,10 @@ Totals (tokens, sessions, days, months) come from the cache plus the logs after 
    - any title or line that reads flat. Count anything new you state.
 4. **Privacy check.** Most people use Claude for work. Show every quote, repeated prompt, fact and the first prompt before building. Remove anything that names a company, client, product, repo, person, ticket, file or code, even if the filter let it through. Never add repo or project names, languages or file types.
 5. **Build.** `python3 SKILL/scripts/build.py claude-wrapped/story.json claude-wrapped/site`.
-6. **Give the link, first.** `build.py` printed it and wrote it to `site/link.txt`. Lead your next message with it: it opens their story on any phone or computer. Say plainly that it holds the whole story, so anyone who has it can see every screen. Post or send it anywhere outside this chat only after a clear yes. This long link keeps the story after `#`, so opening it never sends the story to a server. The page's Copy link is different: tapping it saves the story on the viewer site for 400 days and copies a short link, and the sheet says so before the tap; if the site can't be reached, it copies the long link. Any change to `story.json` changes the link: build again and give the new one.
+6. **Give the link, first.** Before anything else, ask once: "A short link saves your story on claudewrapped.pages.dev for 400 days, so it fits in a message and gets a QR code. Anyone with it can see your whole story. Make one?"
+   - **Yes:** build again with `--short`. It prints the short link, puts it in `site/link.txt` and in the page, and writes `site/qr.png`. Lead your next message with the short link and send the QR.
+   - **No, or the site can't be reached:** give the long link from `site/link.txt`. It keeps the story after `#`, so opening it never sends the story to a server. It is too long for a QR code.
+   - Either way, say that anyone with the link can see every screen, and post or send it anywhere outside this chat only after a clear yes. Any change to `story.json` changes the link: build again, with `--short` if they said yes.
 7. **Render the images.** `node SKILL/scripts/render.cjs claude-wrapped/site` (pass `PLAYWRIGHT=<work folder>/node_modules/playwright`). It writes one PNG per screen, the collage, and the whole-year card in three shapes (`wrapped-story`, `wrapped-square`, `wrapped-wide`). Look at every PNG in `site/share/`: fix clipped words, overlaps with the footer and empty cards, then rebuild. The square and wide shapes have less room: keep the finale's title to one line and the haiku's lines short.
 8. **Confirm, then record.** Send `share/collage.png` and wait for the person's OK. Recording runs in real time and starts over after any change. Then `node SKILL/scripts/render.cjs claude-wrapped/site --video` (also needs `npx playwright install ffmpeg`). The video plays only the story's `reel`: the key screens, 30 seconds in all.
 9. **Offer a claude.ai page**, and publish only after a clear yes: `site/index.html` as a new claude.ai artifact with the story's title. It starts private. Then declare the `downloads` capability, so Save image works there; a claude.ai link refuses Web Share, so the page hides its Share button and offers Save.
@@ -72,7 +75,7 @@ When last year's data exists, screens carry a pill ("▲ 2.4× vs 2025") and the
 
 ## story.json
 
-Top level: `title`, `who`, `year`, `repo` (the footer link), `pace` (optional, default 1.35: the page holds each screen that much longer than the video), `reel`, `slides`.
+Top level: `title`, `who`, `year`, `repo` (the plugin's GitHub; the footer shows the viewer site, which links to it), `pace` (optional, default 1.35: the page holds each screen that much longer than the video), `reel`, `slides`.
 
 `reel` is the video's cut: `[id, seconds]` pairs, 30 seconds in all. The drafter picks cover 3, prompts 3, every day 4, top uses 4, catchphrase 3, tokens 4, type 4 and the whole-year card 5. Keep it at 30 seconds and end on the whole-year card.
 

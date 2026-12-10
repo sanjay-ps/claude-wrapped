@@ -11,6 +11,7 @@ Your year with Claude Code, as a Spotify-Wrapped-style story in Claude's colours
 </p>
 <p align="center"><sub>Made-up data for a person called Alex (<a href="docs/example/story.json">docs/example/story.json</a>). Yours is counted from your own Claude Code files.</sub></p>
 
+- **A link to your story**, given first. Say yes to a short link and it comes with a QR code (`site/qr.png`); that saves your story on claudewrapped.pages.dev. Say no and you get the long link, which keeps everything inside the link itself.
 - `site/index.html`: the story to tap through, with music. Tap to go on, hold to pause, and share any screen as an image.
 - `site/share/wrapped-story.png`, `wrapped-square.png` and `wrapped-wide.png`: your whole year on one card, in 9:16, 1:1 and 16:9.
 - `site/share/claude-wrapped.mp4`: a 30-second 1080×1920 video of the key screens, with music, ready for a story or a post.

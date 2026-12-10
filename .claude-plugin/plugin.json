@@ -1,6 +1,6 @@
 {
   "name": "wrapped",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Your year with Claude Code as a Spotify-Wrapped-style story in Claude's colours: prompts, habits, top uses, your voice, Claude's catchphrases, fun facts, tokens, models and your Claude type. Makes an HTML story with music, share images, a collage and a video. Nothing about repos or code is shown.",
   "author": {
     "name": "Sanjay",
