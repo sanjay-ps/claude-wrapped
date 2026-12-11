@@ -44,7 +44,7 @@ It cannot see Claude Code sessions run in the cloud or on another computer, or c
 3. **Read and rewrite.** Say you will read their prompts in this session, then skim `private/prompts.jsonl` for what only they do. Rewrite, in `story.json` only:
    - the type's `text`: 2 or 3 lines on how this person uses Claude, from their prompts
    - any title or line that reads flat. Count anything new you state.
-4. **Privacy check.** Most people use Claude for work. Show every quote, repeated prompt, fact and the first prompt before building. Remove anything that names a company, client, product, repo, person, ticket, file or code, even if the filter let it through. Never add repo or project names, languages or file types.
+4. **Privacy check.** Most people use Claude for work. Show every quote, repeated prompt, fact, the first prompt and the skill names before building. A skill's name can give away a company or an internal tool: if one does, use the next from `skills` in `stats.json`, or drop the line or the skills screen. Remove anything that names a company, client, product, repo, person, ticket, file or code, even if the filter let it through. Never add repo or project names, languages or file types.
 5. **Build.** `python3 SKILL/scripts/build.py claude-wrapped/story.json claude-wrapped/site`.
 6. **Give the link, first.** Before anything else, ask once: "A short link saves your story on claudewrapped.pages.dev for 400 days, so it fits in a message and gets a QR code. Anyone with it can see your whole story. Make one?"
    - **Yes:** build again with `--short`. It prints the short link, puts it in `site/link.txt` and in the page, and writes `site/qr.png`. Lead your next message with the short link and send the QR. A signed-in Claude account keeps one link: making it again later replaces the story at the same link. Only hashes of the account's email and id are sent, never the email.
@@ -60,7 +60,7 @@ It cannot see Claude Code sessions run in the cloud or on another computer, or c
 Five acts. The cover opens, the whole-year card and the share screen close.
 
 1. **How much:** cover, prompts (words against a famous book), sessions by month, every day (heatmap, share of days since the first), your hours (the Claude day split, after midnight).
-2. **What you did together:** top 3 uses, Claude's toolbox (well-known shell commands only), lines written (printed pages, stack height).
+2. **What you did together:** top 3 uses, Claude's toolbox (well-known shell commands only), your top 3 skills (a screen of its own when three or more skills were used at least five times each; otherwise the top skill is a line on the toolbox screen), lines written (printed pages, stack height).
 3. **The conversation:** your voice on repeat, your catchphrase (per day), Claude's catchphrases.
 4. **A breather:** fun facts, a 2×2 of real smiles (hellos, the fastest comeback after a usage limit, the longest prompt, thank-yous against pleases).
 5. **The reveal:** the token total (novels, years of reading), the models (top 3, family shares, a special mention for Fable when it is not in the top 3), your Claude type, the bento with your months as bars, and the share screen: the card in three shapes, with Share image, Copy link and Generate yours.

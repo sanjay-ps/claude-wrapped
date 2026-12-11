@@ -550,6 +550,32 @@
    "text": "*git* alone: 9,840 times. About 10 commands for every prompt."
   },
   {
+   "kind": "uses",
+   "id": "skills",
+   "seconds": 8,
+   "mood": "sand",
+   "eyebrow": "Skills usage",
+   "title": "Your top ==3 skills==.",
+   "rows": [
+    [
+     "/code-review",
+     "142 times",
+     43
+    ],
+    [
+     "/frontend-design",
+     "96 times",
+     29
+    ],
+    [
+     "/simplify",
+     "58 times",
+     18
+    ]
+   ],
+   "text": "*329* skill runs this year, across 5 skills."
+  },
+  {
    "kind": "stat",
    "id": "lines",
    "seconds": 6,

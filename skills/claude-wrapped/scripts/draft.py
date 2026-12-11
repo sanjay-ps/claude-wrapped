@@ -30,7 +30,7 @@ def main():
     who = sys.argv[3] if len(sys.argv) > 3 else git_name()
     a, h, t, prev = s['all_usage'], s['human'], s['all_usage']['tokens'], s.get('previous_year') or {}
     ranked = sorted(TYPES, key=lambda x: -x[1](s))
-    slides = [cover(s, who, prev), prompts(s, prev), sessions(s, prev), days(s, prev), hours(s), uses(s), toolbox(s), lines(s, prev),
+    slides = [cover(s, who, prev), prompts(s, prev), sessions(s, prev), days(s, prev), hours(s), uses(s), toolbox(s), top_skills(s), lines(s, prev),
               on_repeat(s), catchphrase(s), claude_voice(s), fun_facts(s), tokens(s, prev), models(s), kind(s, ranked), finale(s, who, ranked), share()]
     story = {'title': f"{who}'s Claude Wrapped {s['year']}", 'who': who, 'year': s['year'], 'repo': REPO,
              'slides': [{k: v for k, v in x.items() if v is not None} for x in slides if x]}
@@ -95,9 +95,20 @@ def uses(s):
 def toolbox(s):
     if not s['shell_programs']: return None
     t = s['shell_programs'][0]
+    skill = None if top_skills(s) else (s.get('skills') or [None])[0]  # one skill here, unless it has a screen of its own
     return {'kind': 'terminal', 'id': 'toolbox', 'seconds': 8, 'mood': 'ember', 'eyebrow': 'Claude’s toolbox', 'title': f"Claude ran\n=={s['bash_commands']:,} commands==.",
             'window': 'claude — commands', 'rows': [[k, f"{v:,}"] for k, v in s['shell_programs'][:6]],
-            'text': f"*{t[0]}* alone: {t[1]:,} times. About {round(s['bash_commands'] / max(1, s['human']['prompts']))} commands for every prompt."}
+            'text': f"*{t[0]}* alone: {t[1]:,} times. " + (f"Your top skill: */{skill[0]}*, {skill[1]:,} times." if skill else f"About {round(s['bash_commands'] / max(1, s['human']['prompts']))} commands for every prompt.")}
+
+
+def top_skills(s):
+    """A screen of its own only when skills are a habit: three or more, each used at least five times. The privacy check may swap or drop a name."""
+    sk = [x for x in (s.get('skills') or []) if x[1] >= 5][:3]
+    if len(sk) < 3: return None
+    total = s.get('skills_total') or sum(n for _, n in s['skills'])
+    return {'kind': 'uses', 'id': 'skills', 'seconds': 8, 'mood': 'sand', 'eyebrow': 'Skills usage', 'title': 'Your top ==3 skills==.',
+            'rows': [[f"/{k}", f"{n:,} times", round(n / total * 100)] for k, n in sk],
+            'text': f"*{total:,}* skill runs this year, across {s.get('skills_count') or len(s['skills'])} skills."}
 
 
 def lines(s, prev):

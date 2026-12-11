@@ -27,6 +27,10 @@ SECRET = re.compile(r'\b(?:sk|pk|rk|sb|whsec)[-_][A-Za-z0-9_-]{16,}|\bgh[a-z]_\w
 SHELL = re.compile(r'(claude|cd|sudo|curl|npm|npx|git|brew|ls)(\s|$)|~?/\S+$|\[Pasted text[^\]]*\]$')
 # a quote may go on a slide only if it has none of these: URLs, paths, code, ticket ids, mentions, long numbers, emails
 UNSAFE = re.compile(r'https?://|www\.|[/\\~`{}<>=$#@|]|\w\.[A-Za-z]{1,5}\b|\b[A-Za-z]{2,}-\d+\b|\w_\w|\(\)|\d{3,}')
+COMMAND = re.compile(r'<command-name>/?([^<\s]+)</command-name>')
+BUILT_IN = set('''add-dir agents autocompact bashes btw bug clear compact config context cost doctor exit export fast feedback help hooks ide init
+install-github-app login logout loop mcp memory migrate-installer model output-style permissions plugin plugins pr-comments privacy-settings
+release-notes reload-skills resume rewind sandbox schedule status statusline stats terminal-setup theme todos upgrade usage vim'''.split())  # app commands, not skills
 STOP = set('a an the and or to of in on for is it this that be with as at by from i you we me my can do not are was will if so but what how'.split())
 TOOLS = set('''grep rg head tail cat sed awk sort uniq wc echo printf ls find git gh npm npx pnpm yarn bun deno node python python3 pip pip3 uv poetry
 curl wget jq yq make cmake docker kubectl helm terraform aws gcloud az mkdir rm mv cp touch chmod chown ssh scp tar zip unzip gzip ps kill pkill open xargs
@@ -68,6 +72,8 @@ def main():
     out.update(words(P))
     out['uses'] = uses(P)
     out.update(tooling(L))
+    sk = L['skills'] + history_skills(L['ev'], YEAR)
+    out['skills'], out['skills_total'], out['skills_count'] = [[k, n] for k, n in sk.most_common(8)], sum(sk.values()), len(sk)
     out.update(rhythm(P, L))
     out['claude_says'] = [[k, n] for k, n in sorted(L['says'].items(), key=lambda kv: -kv[1]) if n]
     out['models'] = models(out['all_usage'])
@@ -99,7 +105,7 @@ def read_logs(year):
     for c in COWORK: files += glob.glob(c + '/*/*/local_*/.claude/projects/**/*.jsonl', recursive=True)
     files.sort(key=os.path.getsize, reverse=True)
     L = {'msgs': {}, 'tools': {}, 'prompts': {}, 'ev': collections.defaultdict(list), 'limits': set(), 'stops': 0, 'briefs': set(),
-         'compacts': 0, 'lines': [0, 0], 'progs': collections.Counter(), 'says': collections.Counter(), 'cowork': set(), 'files': len(files)}
+         'compacts': 0, 'lines': [0, 0], 'progs': collections.Counter(), 'says': collections.Counter(), 'skills': collections.Counter(), 'cowork': set(), 'files': len(files)}
     with Pool(os.cpu_count()) as p:
         for r in p.imap_unordered(partial(process, year=year), files, chunksize=4):
             for k, v in r['msgs'].items():
@@ -108,7 +114,7 @@ def read_logs(year):
                 else: o[1] = tuple(max(a, b) for a, b in zip(o[1], v[1]))
             L['tools'].update(r['tools']); L['prompts'].update(r['prompts'])
             L['stops'] += r['stops']; L['compacts'] += r['compacts']; L['lines'][0] += r['lines'][0]; L['lines'][1] += r['lines'][1]
-            L['progs'].update(r['progs']); L['says'].update(r['says'])
+            L['progs'].update(r['progs']); L['says'].update(r['says']); L['skills'].update(r['skills'])
             L['limits'].update(r['limits']); L['briefs'] |= r['briefs']; L['cowork'] |= r['cowork']
             for sid, ts, side in r['ev']: L['ev'][sid].append((ts, side))
     return L
@@ -118,7 +124,7 @@ def process(path, year):
     path = path.replace(os.sep, '/')
     sub, cw = '/subagents/' in path, '/local-agent-mode-sessions/' in path
     res = {'msgs': {}, 'tools': {}, 'prompts': {}, 'ev': [], 'briefs': set(), 'limits': [], 'stops': 0, 'compacts': 0, 'lines': [0, 0],
-           'progs': collections.Counter(), 'says': collections.Counter(), 'cowork': set(), 'seen': set()}
+           'progs': collections.Counter(), 'says': collections.Counter(), 'skills': collections.Counter(), 'cowork': set(), 'seen': set()}
     try: fh = open(path, 'r', encoding='utf-8', errors='replace')
     except Exception: return res
     for line in fh:
@@ -168,6 +174,7 @@ def read_assistant(d, msg, ts, sid, side, res):
         if name in ('Edit', 'Write', 'MultiEdit'):
             a, r = changed_lines(name, inp); res['lines'][0] += a; res['lines'][1] += r
         if name == 'Bash': res['progs'].update(programs(str(inp.get('command', ''))))
+        if name == 'Skill' and not side and skill_name(inp.get('skill')): res['skills'][skill_name(inp.get('skill'))] += 1
 
 
 def read_user(d, content, ts, sid, res):
@@ -178,6 +185,9 @@ def read_user(d, content, ts, sid, res):
     else: return
     o = d.get('origin'); k = o.get('kind') if isinstance(o, dict) else None
     s = text.strip()
+    if k in (None, 'human'):
+        for c in COMMAND.findall(s[:400]):
+            if skill_name(c): res['skills'][skill_name(c)] += 1
     if s.startswith('[Request interrupted'): res['stops'] += 1; return
     if k not in (None, 'human') or not s or s[0] == '<' or s.startswith(('Another Claude session', 'This session is being', 'Caveat:')) or NOT_TYPED.search(s): return
     res['prompts'][d.get('uuid') or ts] = (s[:2000], ts, sid, d.get('entrypoint'))
@@ -202,6 +212,19 @@ def all_prompts(prompts, briefs, ev, year):
         if str(when.year) != year or any((hide(s)[:200], (when + timedelta(minutes=k)).strftime('%Y-%m-%d %H:%M')) in logged for k in (-1, 0, 1)): continue  # older history has no sessionId
         P.append((when, hide(s)[:2000], d.get('sessionId')))
     return sorted(P, key=lambda x: x[0])
+
+
+def history_skills(ev, year):
+    """Slash commands typed before the oldest surviving log: the logs that saw them are gone, so only history.jsonl has them."""
+    stamps = [ts for e in ev.values() for ts, _ in e]
+    oldest = parse_ts(min(stamps)) if stamps else None
+    c = collections.Counter()
+    for d in history():
+        s, t = str(d.get('display') or '').strip(), d.get('timestamp')
+        if not s.startswith('/') or not isinstance(t, (int, float)) or not s[1:].split(): continue
+        when = datetime.fromtimestamp(t / 1000).astimezone()
+        if str(when.year) == year and (oldest is None or when < oldest) and skill_name(s[1:].split()[0]): c[skill_name(s[1:].split()[0])] += 1
+    return c
 
 
 # ---------- all usage: the /stats cache, then the logs after it ----------
@@ -461,6 +484,14 @@ def model_name(m):
     if x: return f"{x.group(1).title()} {x.group(2)}{'.' + x.group(3) if x.group(3) else ''}"
     x = re.match(r'claude-(\d+)(?:-(\d))?-(opus|sonnet|haiku)', m)  # the 2024 naming
     return f"{x.group(3).title()} {x.group(1)}{'.' + x.group(2) if x.group(2) else ''}" if x else None
+
+def skill_name(raw):
+    """A skill as people call it: plugin:skill when they differ, the skill alone when not; None for the app's own commands."""
+    raw = str(raw or '').strip().lstrip('/').lower()
+    plugin, _, skill = raw.rpartition(':')
+    if not re.fullmatch(r'[a-z0-9][a-z0-9._-]*', skill or '-') or (not plugin and skill in BUILT_IN): return None
+    return skill if not plugin or plugin in (skill, 'anthropic-skills') else f'{plugin}:{skill}'
+
 
 def claude(m): return m is None or m == 'unknown' or model_name(m) is not None  # a local or other model is not Claude's work
 

@@ -2,7 +2,7 @@
   <img src="docs/hero.jpg" alt="claude-wrapped: your year with Claude Code, wrapped" width="100%">
 </p>
 
-Your year with Claude Code, as a Spotify-Wrapped-style story in Claude's colours. Claude reads what Claude Code already keeps on your computer, counts your year, and tells it back to you in 16 screens, with its own music, then asks you to share it.
+Your year with Claude Code, as a Spotify-Wrapped-style story in Claude's colours. Claude reads what Claude Code already keeps on your computer, counts your year, and tells it back to you in up to 17 screens, with its own music, then asks you to share it.
 
 ## What you get
 
@@ -20,7 +20,7 @@ Your year with Claude Code, as a Spotify-Wrapped-style story in Claude's colours
 The story, in five acts:
 
 1. **How much:** prompts (and which famous book you out-wrote), sessions by month, a heatmap of every day, your hours.
-2. **What you did together:** your top 3 uses, Claude's toolbox, lines written.
+2. **What you did together:** your top 3 uses, Claude's toolbox, your top 3 skills, lines written.
 3. **The conversation:** what you said again and again, your catchphrase, and Claude's own catchphrases.
 4. **Fun facts:** your hellos, how fast you came back after a usage limit, your longest prompt, thank-yous against pleases.
 5. **The reveal:** the token total, the models you used, your Claude type, and the whole year in one screen, with your months as bars.
