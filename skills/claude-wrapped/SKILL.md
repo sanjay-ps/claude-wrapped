@@ -39,7 +39,6 @@ Totals (tokens, sessions, days, months) come from the cache plus the logs after 
 2. **Draft.** `python3 SKILL/scripts/draft.py claude-wrapped/private/stats.json claude-wrapped/story.json [FirstName]`. Every number and comparison is filled in. Show the plan as a short table (#, screen, the numbers) and confirm it.
 3. **Read and rewrite.** Say you will read their prompts in this session, then skim `private/prompts.jsonl` for what only they do. Rewrite, in `story.json` only:
    - the type's `text`: 2 or 3 lines on how this person uses Claude, from their prompts
-   - the finale's `haiku`: 5-7-5, about their year, with their catchphrase or habit in it
    - any title or line that reads flat. Count anything new you state.
 4. **Privacy check.** Most people use Claude for work. Show every quote, repeated prompt, fact and the first prompt before building. Remove anything that names a company, client, product, repo, person, ticket, file or code, even if the filter let it through. Never add repo or project names, languages or file types.
 5. **Build.** `python3 SKILL/scripts/build.py claude-wrapped/story.json claude-wrapped/site`.
@@ -60,7 +59,7 @@ Five acts. The cover opens, the whole-year card and the share screen close.
 2. **What you did together:** top 3 uses, Claude's toolbox (well-known shell commands only), lines written (printed pages, stack height).
 3. **The conversation:** your voice on repeat, your catchphrase (per day), Claude's catchphrases.
 4. **A breather:** fun facts, a 2×2 of real smiles (hellos, the fastest comeback after a usage limit, the longest prompt, thank-yous against pleases).
-5. **The reveal:** the token total (novels, years of reading), the models (top 3, family shares, a special mention for Fable when it is not in the top 3), your Claude type, the bento with the haiku, and the share screen: the card in three shapes, with Share image and Copy link.
+5. **The reveal:** the token total (novels, years of reading), the models (top 3, family shares, a special mention for Fable when it is not in the top 3), your Claude type, the bento with your months as bars, and the share screen: the card in three shapes, with Share image, Copy link and Generate yours.
 
 **Sharing.** Every screen has a share button. It draws that screen into a 1080×1920 PNG in the page and opens a sheet with Share (the phone's share sheet), Save image, and the story's link. Copy link saves the story on the viewer site and copies a short link; the sheet says so before anyone taps it. On the whole-year card and the share screen the button reads "Share your year", and the sheet adds Story 9:16, Square 1:1 and Wide 16:9.
 
@@ -95,7 +94,7 @@ Numbers roll up like an odometer. Keep them short: `71.7B`, `3,067`, `97%`.
 | quote | eyebrow, quote, text, sign |
 | facts | eyebrow, title, tiles `[value, label]` (4), text |
 | profile | eyebrow, name, text, tags (3) |
-| bento | eyebrow, title, haiku, tiles `[value, label, size, "hot" or "dark"?]`; size `s` 1×1, `w` 2×1, `l` 2×2, four columns, about 20 cells. The whole-year card; it is also drawn square and wide. |
+| bento | eyebrow, title, tiles `[value, label, size, "hot" or "dark"?]`; size `s` 1×1, `w` 2×1, `l` 2×2, `bars` the sessions screen's months as bars under the grid (value: a short note under them), four columns, 16 cells, numbers over 999 as 4.2K, 1.3M, 24.9B. The whole-year card; it is also drawn square and wide. |
 | share | eyebrow, title, text. The closing screen: the page adds the three shapes and the Share image and Copy link buttons. |
 
 ## The Claude type

@@ -156,6 +156,15 @@ b{font-weight:600;color:var(--fg)}
 .bt.l{grid-column:span 2;grid-row:span 2;position:relative}.bt.l b{font-size:15cqw}
 .bt.hot{background:linear-gradient(155deg,#E38A6A,#D97757 45%,#B4532E);color:#FAF9F5}.bt.hot>span{color:rgba(250,249,245,.8)}.bt.hot b{color:#FAF9F5}
 .bt.hot .spark{position:absolute;right:-6cqw;top:-6cqw;width:24cqw;color:rgba(250,249,245,.22)}
+/* the year's months as bars under the bento; the busiest one in clay */
+.ym{width:100%;margin:12cqw 0 0;display:flex;flex-direction:column;align-items:center;gap:3.4cqw}
+.mb{display:flex;align-items:stretch;gap:2.2cqw;width:100%;height:19cqw}
+.mb figure{flex:1;margin:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1.4cqw}
+.mb i{width:100%;border-radius:1.4cqw 1.4cqw .5cqw .5cqw;background:var(--c2);opacity:.45}.mb .pk i{background:var(--c3);opacity:.9}
+.mb span{font:500 1.8cqw/1 var(--mono);color:var(--fg3)}.mb .pk span{color:var(--rust)}
+.ymn{margin:0;font:500 1.9cqw/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+/* above the footer on the whole-year card, where other screens' stills carry the name stamp */
+.mk{position:absolute;z-index:6;bottom:15.4cqw;left:0;right:0;margin:0;text-align:center;font:600 2.4cqw/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg2)}
 .bt.dark{background:#1F1E1D;color:#FAF9F5}.bt.dark>span{color:rgba(250,249,245,.6)}.bt.dark b{color:#E8957A}
 /* chrome */
 .bar{position:absolute;top:3.2cqw;left:4cqw;right:4cqw;display:flex;gap:1cqw;z-index:6}
@@ -178,6 +187,7 @@ b{font-weight:600;color:var(--fg)}
 .r-square .bento{grid-auto-rows:11cqw;gap:1.5cqw;margin-top:3.4cqw}
 .r-square .bt{padding:1.7cqw 2.2cqw;border-radius:2.6cqw}.r-square .bt>span{font-size:1.6cqw}
 .r-square .bt b{font-size:5cqw}.r-square .bt.w b{font-size:5.6cqw}.r-square .bt b.tx{font-size:3.8cqw}.r-square .bt.w b.tx{font-size:4.2cqw}.r-square .bt.l b{font-size:12cqw}
+.r-square .ym{margin-top:3.4cqw;gap:1.6cqw}.r-square .mb{height:12cqw;gap:1.6cqw}.r-square .mb figure{gap:.9cqw}.r-square .mb span{font-size:1.4cqw}.r-square .ymn{font-size:1.5cqw}.r-square .mk{display:none}
 .r-square .logo{left:auto;right:6cqw;top:5cqw;bottom:auto;transform:none;font-size:1.9cqw;gap:1cqw;padding:1.3cqw 2.4cqw}.r-square .logo .spark{width:2.5cqw}
 .r-wide .body{left:5cqw;right:5cqw;top:5cqw;bottom:5cqw;display:grid;grid-template-columns:33cqw 1fr;grid-template-rows:auto auto 1fr;column-gap:5cqw;align-items:start}
 .r-wide .eb{font-size:1.25cqw;gap:.7cqw;margin-bottom:1.8cqw}.r-wide .eb .spark{width:1.3cqw}
@@ -187,6 +197,7 @@ b{font-weight:600;color:var(--fg)}
 .r-wide .bt{padding:1.3cqw 1.4cqw;border-radius:1.7cqw;box-shadow:0 1cqw 3cqw rgba(20,20,19,.1)}.r-wide .bt>span{font-size:.95cqw}
 .r-wide .bt b{font-size:3.2cqw}.r-wide .bt.w b{font-size:3.6cqw}.r-wide .bt b.tx{font-size:2.4cqw}.r-wide .bt.w b.tx{font-size:2.7cqw}.r-wide .bt.l b{font-size:7.6cqw}
 .r-wide .bt.hot .spark{width:12cqw;right:-3cqw;top:-3cqw}
+.r-wide .ym{grid-column:1;grid-row:3;align-self:end;margin:0 0 9cqw;gap:1.2cqw;align-items:flex-start}.r-wide .mb{height:10cqw;gap:.9cqw}.r-wide .mb figure{gap:.6cqw}.r-wide .mb i{border-radius:.7cqw .7cqw .3cqw .3cqw}.r-wide .mb span{font-size:.85cqw}.r-wide .ymn{font-size:.9cqw}.r-wide .mk{display:none}
 .r-wide .logo{left:5cqw;bottom:5cqw;transform:none;font-size:1.3cqw;gap:.7cqw;padding:.9cqw 1.7cqw;box-shadow:0 .7cqw 2cqw rgba(20,20,19,.15)}.r-wide .logo .spark{width:1.7cqw}
 /* share: any screen as an image; the last one in three shapes */
 .btns button.lab{width:auto;display:flex;gap:1.2cqw;padding:0 3.2cqw 0 2.6cqw;border-radius:99px;background:#FAF9F5;font:600 2.9cqw/1 var(--sans);color:#141413}
@@ -218,11 +229,11 @@ b{font-weight:600;color:var(--fg)}
 .shapes .s169 b{height:auto;background:linear-gradient(#141413 0 0) 0 0/88% 1.5cqw no-repeat,linear-gradient(#D97757 0 0) 0 2.4cqw/52% 1.5cqw no-repeat}
 .shapes em{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:.5cqw}
 .shapes u{grid-column:span 2;border-radius:.4cqw;background:#FFFFFF;box-shadow:0 .2cqw .6cqw rgba(20,20,19,.08)}
-.shapes u.n{grid-column:span 1}.shapes u.hot{grid-row:span 2;background:linear-gradient(155deg,#E38A6A,#B4532E)}.shapes u.dk{background:#1F1E1D}
+.shapes u.n{grid-column:span 1}.shapes u.mbars{grid-column:1/-1;background:repeating-linear-gradient(90deg,#EAA17F 0 6%,transparent 6% 8.5%);box-shadow:none;opacity:.7}.shapes u.hot{grid-row:span 2;background:linear-gradient(155deg,#E38A6A,#B4532E)}.shapes u.dk{background:#1F1E1D}
 .shapes figcaption{font:500 2.3cqw/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);white-space:nowrap}
-.ctas{display:flex;flex-wrap:wrap;gap:2.4cqw;margin-top:9cqw}
+.ctas{display:flex;flex-wrap:wrap;gap:2.4cqw;margin-top:7cqw}
 .cta{display:inline-flex;align-items:center;gap:1.8cqw;border:0;border-radius:99px;padding:3.4cqw 5cqw 3.4cqw 4.2cqw;font:600 3.6cqw/1 var(--sans);background:rgba(250,249,245,.95);color:#141413;cursor:pointer;box-shadow:0 2cqw 6cqw rgba(20,20,19,.18)}
-.cta.pri{background:#141413;color:#FAF9F5}.cta svg{width:4.4cqw;height:4.4cqw}
+.cta.pri{background:#141413;color:#FAF9F5}.cta.mine{text-decoration:none;background:#D97757;color:#FAF9F5}.cta.mine .spark{width:4.4cqw;color:#FAF9F5}.cta svg{width:4.4cqw;height:4.4cqw}
 /* a ripple where you tap, and a pause or play sign when the middle is tapped */
 .tap{position:absolute;z-index:7;width:26cqw;height:26cqw;margin:-13cqw 0 0 -13cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(217,119,87,.42),rgba(217,119,87,0));pointer-events:none;animation:tap .55s var(--ease) forwards}
 @keyframes tap{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
@@ -261,7 +272,7 @@ var S = /*STORY*/;
   var Q = new URLSearchParams(location.search), STILL = Q.get('still'), REC = STILL === 'rec';
   if (STILL) document.documentElement.className = REC ? 'rec' : 'still';
   var RAYS = [[0, 46, 9.5], [31, 39, 8], [64, 47, 10], [97, 36, 7.5], [129, 44, 9], [161, 40, 8], [195, 47, 9.5], [227, 35, 7.5], [259, 44, 9], [292, 38, 8], [325, 46, 9.5]];
-  var TOP = { share: 30, uses: 24, cover: 30, stat: 34, months: 24, heatmap: 24, clock: 28, list: 22, terminal: 26, quote: 40, facts: 25, profile: 30, bento: 18 };
+  var TOP = { share: 22, uses: 24, cover: 30, stat: 34, months: 24, heatmap: 24, clock: 28, list: 22, terminal: 26, quote: 40, facts: 25, profile: 30, bento: 18 };
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), list = REC && S.reel ? cut(S) : S.slides;  // the video plays the reel: the key screens in 30 seconds
   var K = { cover: cover, stat: stat, months: months, heatmap: calendar, clock: clock, list: ranked, terminal: terminal, uses: uses, quote: quote, facts: facts, profile: profile, bento: bento, share: share };
@@ -373,7 +384,7 @@ var S = /*STORY*/;
   function section(s) {
     return '<section class="slide ' + (s.mood || 'ivory') + '" data-id="' + e(s.id) + '" style="--top:' + (s.top || TOP[s.kind] || 26) + 'cqw">' +
       '<div class="sky"><i></i><i></i><i></i></div>' + '<div class="grain"></div>' + (s.spark ? spark('big-spark ' + s.spark) : '') +
-      '<div class="body">' + K[s.kind](s) + (s.note && s.kind !== 'stat' ? '<p class="note rise" style="--i:9">' + m(s.note) + '</p>' : '') + '</div></section>';
+      '<div class="body">' + K[s.kind](s) + (s.note && s.kind !== 'stat' ? '<p class="note rise" style="--i:9">' + m(s.note) + '</p>' : '') + '</div>' + (s.kind === 'bento' ? '<p class="mk">Generate yours, go to ↓</p>' : '') + '</section>';
   }
 
   /* share: the sheet makes the image first, so Share can open the phone's share sheet straight from the tap */
@@ -513,12 +524,19 @@ var S = /*STORY*/;
     var chain = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>';
     return eb(s, 0) + '<h1 class="rise" style="--i:1">' + m(s.title) + '</h1>' + ld(s, 2) +
       '<div class="shapes rise" style="--i:3">' + [['s916', 'Story 9:16'], ['s11', 'Square 1:1'], ['s169', 'Wide 16:9']].map(function (c) {  // a tiny whole-year card in each shape
-        return '<figure><i class="' + c[0] + '"><b></b><em><u class="hot"></u><u class="dk"></u><u></u><u class="n"></u><u class="n"></u><u class="n"></u><u class="n"></u><u></u><u></u><u></u><u></u></em></i><figcaption>' + c[1] + '</figcaption></figure>'; }).join('') + '</div>' +
-      '<div class="ctas rise" style="--i:4"><button class="cta pri" data-act="image">' + up + '<span>Share image</span></button>' + (LINK ? '<button class="cta" data-act="link">' + chain + '<span>Copy link</span></button>' : '') + '</div>';
+        return '<figure><i class="' + c[0] + '"><b></b><em><u class="hot"></u><u class="dk"></u><u></u><u class="n"></u><u class="n"></u><u class="n"></u><u class="n"></u><u></u><u></u><u class="mbars"></u></em></i><figcaption>' + c[1] + '</figcaption></figure>'; }).join('') + '</div>' +
+      '<div class="ctas rise" style="--i:4"><button class="cta pri" data-act="image">' + up + '<span>Share image</span></button>' + (LINK ? '<button class="cta" data-act="link">' + chain + '<span>Copy link</span></button>' : '') + '<a class="cta mine" href="' + e(HOME) + '" target="_blank" rel="noopener">' + spark() + '<span>Generate yours</span></a>' + '</div>';
   }
-  function bento(s) { return eb(s, 0) + h2(s, 1) + (s.haiku ? '<p class="haiku rise" style="--i:2">' + m(s.haiku) + '</p>' : '') + '<div class="bento">' + s.tiles.map(function (t, i) { var num = /^[\d.,]+[KMB%h×]?$/.test(t[0]);
-      return '<div class="bt ' + (t[2] || 's') + (t[3] ? ' ' + e(t[3]) : '') + ' rise" style="--i:' + (i + 2) + '">' + (t[3] === 'hot' ? spark() : '') + '<span>' + e(t[1]) + '</span><b' + (num ? ' data-n="' + e(t[0]) + '"' : ' class="tx"') + '>' + e(t[0]) + '</b></div>'; }).join('') + '</div>'; }
+  function bento(s) { return eb(s, 0) + h2(s, 1) + (s.haiku ? '<p class="haiku rise" style="--i:2">' + m(s.haiku) + '</p>' : '') + '<div class="bento">' + s.tiles.map(function (t, i) { if (t[2] === 'bars') return ''; var num = /^[\d.,]+[KMB%h×]?$/.test(t[0]);
+      return '<div class="bt ' + (t[2] || 's') + (t[3] ? ' ' + e(t[3]) : '') + ' rise" style="--i:' + (i + 2) + '">' + (t[3] === 'hot' ? spark() : '') + '<span>' + e(t[1]) + '</span><b' + (num ? ' data-n="' + e(t[0]) + '"' : ' class="tx"') + '>' + e(t[0]) + '</b></div>'; }).join('') + '</div>' + s.tiles.map(function (t, i) { return t[2] === 'bars' ? months12(t, i + 2) : ''; }).join(''); }
 
+  function months12(t, i) {  // the sessions screen's months as bars, under the bento, with one short note
+    var ms = list.filter(function (x) { return x.kind === 'months'; })[0]; if (!ms) return '';
+    var top = Math.max.apply(0, ms.bars.map(function (b) { return b[1]; }));
+    return '<div class="ym rise" style="--i:' + i + '"><div class="mb">' + ms.bars.map(function (b) {
+      return '<figure' + (b[1] === top ? ' class="pk"' : '') + '><i style="height:' + Math.max(4, b[1] / top * 100) + '%"></i><span>' + e(b[0][0]) + '</span></figure>'; }).join('') +
+      '</div><p class="ymn">' + e(t[0]) + '</p></div>';
+  }
   /* the spark: 11 rounded rays of uneven length and angle, so it reads hand-made */
   function spark(cls) {
     var r = RAYS.map(function (a) { var t = (a[0] - 90) * Math.PI / 180;

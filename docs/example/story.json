@@ -756,7 +756,6 @@
    "mood": "ivory",
    "eyebrow": "Claude Wrapped · 2026",
    "title": "Alex’s whole ==year==.",
-   "haiku": "Make it simpler, please.\nRun the tests, then ship it, Claude.\nLet me check. It’s done.",
    "tiles": [
     [
      "24.9B",
@@ -776,7 +775,7 @@
      "w"
     ],
     [
-     "4,218",
+     "4.2K",
      "prompts",
      "s"
     ],
@@ -791,8 +790,8 @@
      "s"
     ],
     [
-     "19",
-     "day streak",
+     "86.2K",
+     "lines",
      "s"
     ],
     [
@@ -801,19 +800,14 @@
      "w"
     ],
     [
-     "86,240",
-     "lines",
-     "w"
-    ],
-    [
-     "Wed 3pm",
-     "peak hour",
-     "w"
-    ],
-    [
      "Building",
      "top use",
      "w"
+    ],
+    [
+     "19-day streak",
+     "your year",
+     "bars"
     ]
    ]
   },

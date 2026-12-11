@@ -23,7 +23,7 @@ The story, in five acts:
 2. **What you did together:** your top 3 uses, Claude's toolbox, lines written.
 3. **The conversation:** what you said again and again, your catchphrase, and Claude's own catchphrases.
 4. **Fun facts:** your hellos, how fast you came back after a usage limit, your longest prompt, thank-yous against pleases.
-5. **The reveal:** the token total, the models you used, your Claude type, and the whole year in one screen with a haiku.
+5. **The reveal:** the token total, the models you used, your Claude type, and the whole year in one screen, with your months as bars.
 
 If this computer has last year's data, each screen shows how you compare: "▲ 2.8× vs 2025".
 
