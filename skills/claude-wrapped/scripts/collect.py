@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
 """Count a year with Claude Code (and Cowork) from what this computer keeps. Uploads nothing.
-Usage: collect.py out_dir [year]
-Sources: Claude Code's /stats cache (~/.claude/stats-cache.json: every day's activity and tokens, kept after logs are
-deleted), the session logs (~/.claude/projects, deleted after cleanupPeriodDays) and the typed-prompt history.
+Usage: collect.py out_dir [year]   (the year defaults to this one, or last year during January)
+Sources, in every Claude Code folder on this computer ($CLAUDE_CONFIG_DIR, ~/.config/claude, ~/.claude): the /stats
+cache (stats-cache.json: every day's activity and tokens, kept after logs are deleted), the session logs (projects/,
+deleted after cleanupPeriodDays) and the typed-prompt history (history.jsonl); plus Cowork's sessions.
 Writes out_dir/stats.json and out_dir/prompts.jsonl (everything typed: keep out_dir private, delete it after).
 Nothing about repos, files, languages or code is written to stats.json: quotes pass a privacy filter, commands an allowlist."""
 import json, os, re, glob, sys, collections, statistics
 from multiprocessing import Pool
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from functools import partial
 
 HOME = os.path.expanduser('~')
-BASE = os.environ.get('CLAUDE_CONFIG_DIR') or os.path.join(HOME, '.claude')
-ROOT = os.path.join(BASE, 'projects')
-CACHE = os.path.join(BASE, 'stats-cache.json')
+ROOTS = list(dict.fromkeys(os.path.realpath(r.strip()) for r in os.environ.get('CLAUDE_CONFIG_DIR', '').split(',') + [os.path.join(HOME, '.config', 'claude'), os.path.join(HOME, '.claude')]
+                           if r.strip() and os.path.isdir(r.strip())))  # newer Claude Code may use ~/.config/claude; read every one that exists
+BASE = ROOTS[0] if ROOTS else os.path.join(HOME, '.claude')
 APPDATA = [os.path.join(HOME, 'Library/Application Support'), os.path.join(HOME, '.config'), os.environ.get('APPDATA') or '']
 COWORK = [os.path.join(d, 'Claude', 'local-agent-mode-sessions') for d in APPDATA if os.path.isabs(d)]
-YEAR = sys.argv[2] if len(sys.argv) > 2 else str(datetime.now().year)
+YEAR = sys.argv[2] if len(sys.argv) > 2 else str(datetime.now().year - (datetime.now().month == 1))  # a Wrapped made in January is last year's
 OUTDIR = sys.argv[1] if len(sys.argv) > 1 else '.'
 
 NOT_TYPED = re.compile(r'TARGET REPO:|Background \(from the session that started|The app was quit while|The dev server failed to start|Your response above was cut off|Continue from where you left off|I hit my usage limit while you were working')
@@ -56,8 +57,8 @@ def main():
     L = read_logs(YEAR)
     sessions = session_table(L['ev'])
     P = all_prompts(L['prompts'], L['briefs'], L['ev'], YEAR)
-    if not P: sys.exit(f'No Claude Code prompts from {YEAR} found on this computer')
-    with open(os.path.join(OUTDIR, 'prompts.jsonl'), 'w') as f:
+    if not P: sys.exit(f"No Claude Code prompts from {YEAR} found in {', '.join(ROOTS) or '~/.claude'}. Pass another year: collect.py {OUTDIR} {int(YEAR) - 1}")
+    with open(os.path.join(OUTDIR, 'prompts.jsonl'), 'w', encoding='utf-8') as f:
         os.chmod(f.name, 0o600)
         for p in P: f.write(json.dumps({'when': p[0].strftime('%Y-%m-%d %H:%M'), 'text': p[1]}, ensure_ascii=False) + '\n')
     mains = [s for s, v in sessions.items() if v['has_main']]
@@ -73,17 +74,28 @@ def main():
     out['usage_limits'] = comeback(L['limits'], P)
     out['previous_year'] = previous_year(str(int(YEAR) - 1))
     out['first_year'] = first_year(out['previous_year'])
-    out['_meta'] = {'log_files': L['files'], 'cache': os.path.exists(CACHE), 'cleanup_period_days': cleanup_days(), 'timezone': str(datetime.now().astimezone().tzname())}
-    json.dump(out, open(os.path.join(OUTDIR, 'stats.json'), 'w'), indent=1, default=str)
+    out['_meta'] = {'folders': ROOTS, 'log_files': L['files'], 'cache': bool(load_cache()), 'cleanup_period_days': cleanup_days(), 'timezone': str(datetime.now().astimezone().tzname()),
+                    'missing_days': gap(out['all_usage'], L)}
+    json.dump(out, open(os.path.join(OUTDIR, 'stats.json'), 'w', encoding='utf-8'), indent=1, default=str)
     a = out['all_usage']
     print(f"{YEAR}: {out['human']['prompts']:,} prompts, {a['sessions']:,} sessions, {a['active_days']} days, {a['tokens']['total']:,} tokens ({a['source']})")
     print('previous year:', 'found' if out['previous_year'] else 'none (first year)')
+    print('read:', ', '.join(ROOTS) or 'no Claude Code folder found', f"({L['files']} log files)")
+    if not L['files'] and not load_cache(): print('only typed prompts were found (history.jsonl): sessions, days, tokens and models need the session logs or the /stats cache')
+    if out['_meta']['missing_days']: print(f"missing: {out['_meta']['missing_days']} days between the /stats cache and the oldest log were deleted before they were counted")
+    keep = cleanup_days()
+    print(f'session logs kept: {keep} days' + ('' if keep >= 365 else '. For a complete Wrapped next year, set "cleanupPeriodDays": 400 in ~/.claude/settings.json'))
 
 
 # ---------- reading the logs ----------
 
 def read_logs(year):
-    files = glob.glob(ROOT + '/*/*.jsonl') + glob.glob(ROOT + '/*/*/subagents/*.jsonl')
+    found = {}
+    for root in ROOTS:  # the same session can sit in two folders after a move: keep one copy, the larger
+        for f in glob.glob(os.path.join(root, 'projects', '*', '*.jsonl')) + glob.glob(os.path.join(root, 'projects', '*', '*', 'subagents', '*.jsonl')):
+            rel = os.path.relpath(f, os.path.join(root, 'projects'))
+            if rel not in found or os.path.getsize(f) > os.path.getsize(found[rel]): found[rel] = f
+    files = list(found.values())
     for c in COWORK: files += glob.glob(c + '/*/*/local_*/.claude/projects/**/*.jsonl', recursive=True)
     files.sort(key=os.path.getsize, reverse=True)
     L = {'msgs': {}, 'tools': {}, 'prompts': {}, 'ev': collections.defaultdict(list), 'limits': set(), 'stops': 0, 'briefs': set(),
@@ -107,7 +119,7 @@ def process(path, year):
     sub, cw = '/subagents/' in path, '/local-agent-mode-sessions/' in path
     res = {'msgs': {}, 'tools': {}, 'prompts': {}, 'ev': [], 'briefs': set(), 'limits': [], 'stops': 0, 'compacts': 0, 'lines': [0, 0],
            'progs': collections.Counter(), 'says': collections.Counter(), 'cowork': set(), 'seen': set()}
-    try: fh = open(path, 'r', errors='replace')
+    try: fh = open(path, 'r', encoding='utf-8', errors='replace')
     except Exception: return res
     for line in fh:
         try: d = json.loads(line)
@@ -182,36 +194,37 @@ def session_table(ev):
 def all_prompts(prompts, briefs, ev, year):
     P = [(parse_ts(ts), hide(txt), sid) for txt, ts, sid, ent in prompts.values()
          if ent != 'sdk-cli' and not (len(txt) >= 40 and brief_key(txt) in briefs)]
-    try: hist = [json.loads(l) for l in open(os.path.join(BASE, 'history.jsonl'), errors='replace') if l.strip()]
-    except Exception: hist = []
-    for d in hist:  # terminal logs older than cleanupPeriodDays are deleted, but typed prompts stay here
+    logged = {(p[1][:200], p[0].strftime('%Y-%m-%d %H:%M')) for p in P}
+    for d in history():  # terminal logs older than cleanupPeriodDays are deleted, but typed prompts stay here
         s = str(d.get('display') or '').strip()
-        if not d.get('timestamp') or not s or s[0] in '/!<' or SHELL.match(s) or d.get('sessionId') in ev: continue
+        if not isinstance(d.get('timestamp'), (int, float)) or not s or s[0] in '/!<' or SHELL.match(s) or d.get('sessionId') in ev: continue
         when = datetime.fromtimestamp(d['timestamp'] / 1000).astimezone()
-        if str(when.year) == year: P.append((when, hide(s)[:2000], d.get('sessionId')))
+        if str(when.year) != year or any((hide(s)[:200], (when + timedelta(minutes=k)).strftime('%Y-%m-%d %H:%M')) in logged for k in (-1, 0, 1)): continue  # older history has no sessionId
+        P.append((when, hide(s)[:2000], d.get('sessionId')))
     return sorted(P, key=lambda x: x[0])
 
 
 # ---------- all usage: the /stats cache, then the logs after it ----------
 
 def all_usage(L, year):
-    try: c = json.load(open(CACHE))
-    except Exception: c = None
+    c = load_cache()
     cut = c.get('lastComputedDate', '0000-00-00') if c else '0000-00-00'
     daily, dsess, dtools, cats, bym = collections.Counter(), collections.Counter(), collections.Counter(), [0] * 4, collections.defaultdict(lambda: [0] * 4)
     whole = bool(c) and str(c.get('firstSessionDate', ''))[:4] == year  # modelUsage is all-time: it is this year's only if usage began this year
     if c:
-        for x in c.get('dailyActivity', []):
-            if x['date'][:4] == year and x['date'] <= cut:
+        for x in c.get('dailyActivity') or []:
+            if str(x.get('date', ''))[:4] == year and x['date'] <= cut:
                 daily[x['date']] += x.get('messageCount', 0); dsess[x['date']] += x.get('sessionCount', 0); dtools[x['date']] += x.get('toolCallCount', 0)
         if whole:
-            for m, u in c.get('modelUsage', {}).items():
+            for m, u in (c.get('modelUsage') or {}).items():
+                if not claude(m): continue
                 v = [u.get(k, 0) or 0 for k in ('inputTokens', 'outputTokens', 'cacheReadInputTokens', 'cacheCreationInputTokens')]
                 for i in range(4): cats[i] += v[i]; bym[m][i] += v[i]
         else:  # per-day totals only (no input/output split) for the part of the year the cache has
-            for x in c.get('dailyModelTokens', []):
-                if x['date'][:4] == year and x['date'] <= cut:
-                    for m, n in x.get('tokensByModel', {}).items(): bym[m][2] += n; cats[2] += n
+            for x in c.get('dailyModelTokens') or []:
+                if str(x.get('date', ''))[:4] == year and x['date'] <= cut:
+                    for m, n in (x.get('tokensByModel') or {}).items():
+                        if claude(m): bym[m][2] += n; cats[2] += n
     for sid, ev in L['ev'].items():
         if sid in L['cowork']: continue
         for ts, side in ev:
@@ -221,7 +234,7 @@ def all_usage(L, year):
     for name, ts, sid, side in L['tools'].values():
         if sid not in L['cowork'] and local_date(ts) > cut: dtools[local_date(ts)] += 1
     for model, v, ts, sid, side in L['msgs'].values():
-        if sid in L['cowork'] or local_date(ts) <= cut: continue
+        if sid in L['cowork'] or local_date(ts) <= cut or not claude(model): continue
         for i in range(4): cats[i] += v[i]; bym[model or 'unknown'][i] += v[i]
     keys = ('input', 'output', 'cache_read', 'cache_write')
     alld = sorted(d for d, n in daily.items() if n)
@@ -316,7 +329,7 @@ def rhythm(P, L):
 
 
 def models(a):
-    ms = [m for m in a['tokens_by_model'] if str(m['model']).startswith('claude-')]
+    ms = [m for m in a['tokens_by_model'] if model_name(m['model'])]  # named Claude models; tokens from unlabeled messages still count in the total
     tot = sum(m['total'] for m in ms) or 1
     fam = collections.Counter()
     for m in ms: fam[model_name(m['model']).split()[0]] += m['total']
@@ -338,17 +351,15 @@ def comeback(limits, P):
         if nxt and (nxt - reset).total_seconds() < 3 * 3600:
             mins = int((nxt - reset).total_seconds() // 60)
             if best is None or mins < best['minutes_after_reset']:
-                best = {'minutes_after_reset': mins, 'reset_at': reset.strftime('%-I:%M%p').lower().replace(':00', ''), 'back_at': nxt.strftime('%-I:%M'), 'date': nxt.strftime('%Y-%m-%d')}
+                best = {'minutes_after_reset': mins, 'reset_at': clock(reset, True), 'back_at': clock(nxt), 'date': nxt.strftime('%Y-%m-%d')}
     return {'days': len(days), 'fastest_comeback': best}
 
 
 def previous_year(prev):
     """The same headline numbers for last year, only if this computer has any of it."""
-    try: c = json.load(open(CACHE))
-    except Exception: c = None
-    has_cache = bool(c) and any(x['date'][:4] == prev for x in c.get('dailyActivity', []))
-    try: hist = any(str(datetime.fromtimestamp(json.loads(l)['timestamp'] / 1000).year) == prev for l in open(os.path.join(BASE, 'history.jsonl')) if l.strip())
-    except Exception: hist = False
+    c = load_cache()
+    has_cache = bool(c) and any(str(x.get('date', ''))[:4] == prev for x in c.get('dailyActivity') or [])
+    hist = any(isinstance(d.get('timestamp'), (int, float)) and str(datetime.fromtimestamp(d['timestamp'] / 1000).year) == prev for d in history())
     if not has_cache and not hist: return None
     L = read_logs(prev)
     a = all_usage(L, prev)
@@ -360,8 +371,7 @@ def previous_year(prev):
 
 def first_year(prev):
     """The year this person first used Claude Code, as far as this computer knows."""
-    try: y = str(json.load(open(CACHE)).get('firstSessionDate', ''))[:4]
-    except Exception: y = ''
+    y = str((load_cache() or {}).get('firstSessionDate', ''))[:4]
     ys = [x for x in (y, prev and prev['year'], YEAR) if x and x.isdigit()]
     return min(ys)
 
@@ -400,17 +410,59 @@ def programs(cmd):
 
 
 def cleanup_days():
-    for f in ('settings.json', 'settings.local.json'):
-        try:
-            v = json.load(open(os.path.join(BASE, f))).get('cleanupPeriodDays')
-            if v: return v
-        except Exception: pass
+    for root in ROOTS:
+        for f in ('settings.json', 'settings.local.json'):
+            try:
+                v = json.load(open(os.path.join(root, f), encoding='utf-8')).get('cleanupPeriodDays')
+                if v: return int(v)
+            except Exception: pass
     return 30
 
 
+def load_cache(_memo=[]):
+    """The newest /stats cache among the Claude Code folders."""
+    if not _memo:
+        caches = []
+        for root in ROOTS:
+            try: caches.append(json.load(open(os.path.join(root, 'stats-cache.json'), encoding='utf-8')))
+            except Exception: pass
+        _memo.append(max((c for c in caches if isinstance(c, dict)), key=lambda c: str(c.get('lastComputedDate', '')), default=None))
+    return _memo[0]
+
+
+def history(_memo=[]):
+    """Typed prompts from every folder's history.jsonl, each once."""
+    if not _memo:
+        seen, out = set(), []
+        for root in ROOTS:
+            try: lines = open(os.path.join(root, 'history.jsonl'), encoding='utf-8', errors='replace').read().splitlines()
+            except Exception: continue
+            for l in lines:
+                try: d = json.loads(l)
+                except Exception: continue
+                if isinstance(d, dict) and (d.get('timestamp'), d.get('display')) not in seen: seen.add((d.get('timestamp'), d.get('display'))); out.append(d)
+        _memo.append(out)
+    return _memo[0]
+
+
+def gap(a, L):
+    """Days that neither the /stats cache nor the surviving logs cover: deleted before they were ever counted."""
+    logs = sorted(local_date(ts) for ev in L['ev'].values() for ts, _ in ev)
+    if not logs: return 0
+    start = date.fromisoformat(a['cache_date']) + timedelta(days=1) if a.get('cache_date') else date(int(YEAR), 1, 1)
+    start = max(start, date(int(YEAR), 1, 1), date.fromisoformat(a['first_active_day'] or logs[0]))
+    return max(0, (date.fromisoformat(logs[0]) - start).days)
+
+
 def model_name(m):
-    x = re.match(r'claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?!\d)', m or '')
-    return f"{x.group(1).title()} {x.group(2)}{'.' + x.group(3) if x.group(3) else ''}" if x else m
+    """Claude model ids as people say them: claude-opus-4-1-20250805, us.anthropic.claude-sonnet-4-5-v1:0 and claude-3-5-sonnet all work."""
+    m = re.sub(r'^(?:[a-z]{2,}\.)?anthropic\.', '', str(m or '').lower()).split('@')[0]
+    x = re.match(r'claude-(opus|sonnet|haiku|fable|instant)-(\d+)(?:-(\d{1,2}))?(?!\d)', m)
+    if x: return f"{x.group(1).title()} {x.group(2)}{'.' + x.group(3) if x.group(3) else ''}"
+    x = re.match(r'claude-(\d+)(?:-(\d))?-(opus|sonnet|haiku)', m)  # the 2024 naming
+    return f"{x.group(3).title()} {x.group(1)}{'.' + x.group(2) if x.group(2) else ''}" if x else None
+
+def claude(m): return m is None or m == 'unknown' or model_name(m) is not None  # a local or other model is not Claude's work
 
 def safe(t): return bool(t) and not UNSAFE.search(t)
 def streak(S):
@@ -426,6 +478,7 @@ def brief_key(s): return re.sub(r'\s+', ' ', s).strip()[:70]
 def parse_ts(s): return datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone()
 def local_date(ts): return parse_ts(ts).strftime('%Y-%m-%d')
 def fmt(ts): return parse_ts(ts).strftime('%Y-%m-%d %H:%M')
+def clock(t, short=False): s = f"{t.hour % 12 or 12}:{t.minute:02d}" + (('am' if t.hour < 12 else 'pm') if short else ''); return s.replace(':00', '') if short else s
 
 
 if __name__ == '__main__':

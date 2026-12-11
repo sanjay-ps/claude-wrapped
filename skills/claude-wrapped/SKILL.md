@@ -19,23 +19,27 @@ This needs Claude Code on the person's own computer, because the data lives ther
 
 ## Before you start
 
-- **Required:** Python 3.
+- **Required:** Python 3 (on Windows the command may be `python` rather than `python3`).
 - **For images and video:** Node, Google Chrome, ffmpeg, and `npm i playwright` in the work folder. Ask before installing anything.
 - **Nothing is uploaded without a yes.** Counting happens on this computer. `build.py` fetches the two fonts from Google Fonts once and puts them inside the page, so the page needs no network. The music and the share images are made in the page. The only uploads are the short link: after a yes in step 6, or when someone taps Copy link in the page.
 
 ## Where the numbers come from
 
+`collect.py` reads every Claude Code folder on this computer: `$CLAUDE_CONFIG_DIR` (several, comma-separated), `~/.config/claude` (used by some versions) and `~/.claude`, each session once, plus Cowork's sessions. In each folder:
+
 | Source | Has | Misses |
 |---|---|---|
-| `~/.claude/stats-cache.json` (the `/stats` cache) | Every day's sessions and tool calls, and tokens by model, up to `lastComputedDate`. Kept after logs are deleted. | Prompts. Anything after its date. |
-| Session logs, `~/.claude/projects` | Prompts, tools, lines, Claude's replies | Sessions older than `cleanupPeriodDays` (default 30) |
-| `~/.claude/history.jsonl` | Typed terminal prompts, kept longer than the logs | Tokens |
+| `stats-cache.json` (the `/stats` cache) | Every day's sessions and tool calls, and tokens by model, up to `lastComputedDate`. Kept after logs are deleted. | Prompts. Anything after its date. |
+| Session logs, `projects/` | Prompts, tools, lines, Claude's replies | Sessions older than `cleanupPeriodDays` (default 30) |
+| `history.jsonl` | Typed terminal prompts, kept longer than the logs | Tokens |
 
-Totals (tokens, sessions, days, months) come from the cache plus the logs after it. The rest comes from what survives. Suggest the person raises `cleanupPeriodDays` and runs `/stats` now and then, so next year is complete.
+Totals (tokens, sessions, days, months) come from the cache plus the logs after it. The rest comes from what survives. Tokens and models count Claude models only, whatever the provider writes (Anthropic, Amazon Bedrock, Google Vertex); local or other models are left out.
+
+It cannot see Claude Code sessions run in the cloud or on another computer, or claude.ai chats: say so if the person uses those. Claude Code keeps session logs for `cleanupPeriodDays` days, 30 by default; `collect.py` prints the value, and step 10 offers to raise it.
 
 ## Steps
 
-1. **Count.** `python3 SKILL/scripts/collect.py claude-wrapped/private [year]`. It writes `private/stats.json` and `private/prompts.jsonl`, and says whether last year's data exists.
+1. **Count.** `python3 SKILL/scripts/collect.py claude-wrapped/private [year]`. The year is this one, or last year during January. It writes `private/stats.json` and `private/prompts.jsonl`, and prints what it read. Before drafting, tell the person in a line what is missing, if anything: when it prints `missing: N days` (deleted before the /stats cache counted them), `only typed prompts were found` (no logs or cache, so no sessions, tokens or models), or no last year.
 2. **Draft.** `python3 SKILL/scripts/draft.py claude-wrapped/private/stats.json claude-wrapped/story.json [FirstName]`. Every number and comparison is filled in. Show the plan as a short table (#, screen, the numbers) and confirm it.
 3. **Read and rewrite.** Say you will read their prompts in this session, then skim `private/prompts.jsonl` for what only they do. Rewrite, in `story.json` only:
    - the type's `text`: 2 or 3 lines on how this person uses Claude, from their prompts
@@ -49,7 +53,7 @@ Totals (tokens, sessions, days, months) come from the cache plus the logs after 
 7. **Render the images.** `node SKILL/scripts/render.cjs claude-wrapped/site` (pass `PLAYWRIGHT=<work folder>/node_modules/playwright`). It writes one PNG per screen, the collage, and the whole-year card in three shapes (`wrapped-story`, `wrapped-square`, `wrapped-wide`). Look at every PNG in `site/share/`: fix clipped words, overlaps with the footer and empty cards, then rebuild. The square and wide shapes have less room: keep the finale's title to one line and the haiku's lines short.
 8. **Confirm, then record.** Send `share/collage.png` and wait for the person's OK. Recording runs in real time and starts over after any change. Then `node SKILL/scripts/render.cjs claude-wrapped/site --video` (also needs `npx playwright install ffmpeg`). The video plays only the story's `reel`: the key screens, 30 seconds in all.
 9. **Offer a claude.ai page**, and publish only after a clear yes: `site/index.html` as a new claude.ai artifact with the story's title. It starts private. Then declare the `downloads` capability, so Save image works there; a claude.ai link refuses Web Share, so the page hides its Share button and offers Save.
-10. **Clean up.** Offer to delete `private`. Never publish anything from it. Close with the link again, then the files.
+10. **Clean up.** Offer to delete `private`. Never publish anything from it. If the collector said session logs are kept under 365 days, suggest adding `"cleanupPeriodDays": 400` to `~/.claude/settings.json`, so next year's Wrapped has every session and not just the totals. Add it only on a yes, keeping the file's other settings. Close with the link again, then the files.
 
 ## The story
 

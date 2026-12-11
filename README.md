@@ -73,7 +73,13 @@ Or turn on auto-update for this marketplace under `/plugin` → Marketplaces.
 
 ## Get more of your year
 
-Claude Code deletes session logs after 30 days. The totals survive in the `/stats` cache, but the details do not. For a fuller Wrapped next year, raise `cleanupPeriodDays` in `~/.claude/settings.json` and run `/stats` now and then.
+Claude Code deletes session logs after 30 days. The totals survive in the `/stats` cache, but the details (your prompts, hours, catchphrases) do not. For a complete Wrapped next year, add this to `~/.claude/settings.json`, keeping your other settings:
+
+```json
+{ "cleanupPeriodDays": 400 }
+```
+
+That keeps a whole year of logs with room to spare. Claude offers to set it at the end of a run.
 
 ## Not affiliated
 

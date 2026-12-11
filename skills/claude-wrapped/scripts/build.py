@@ -22,10 +22,10 @@ BROWSER = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleW
 
 
 def main():
-    story, out = json.load(open(sys.argv[1])), pathlib.Path(sys.argv[2])
+    story, out = json.load(open(sys.argv[1], encoding='utf-8')), pathlib.Path(sys.argv[2])
     check(story)
     out.mkdir(parents=True, exist_ok=True)
-    t = (HERE / 'assets/template.html').read_text()
+    t = (HERE / 'assets/template.html').read_text(encoding='utf-8')
     t = t.replace('<title>Claude Wrapped</title>', '<title>' + esc(story.get('title', 'Claude Wrapped')) + '</title>')
     t = inline_fonts(t)
     url = link(story)
@@ -33,9 +33,9 @@ def main():
         try: url = short(url)
         except Exception as err: print(f'short link not made ({err}): using the long link')
     page = dict(story, link=url, site=SITE)  # site: the footer  # the page's Copy link button; the link itself holds the story without it
-    (out / 'index.html').write_text(t.replace('/*STORY*/', json.dumps(page, ensure_ascii=False).replace('<', '\\u003c')))
-    (out / 'publish.txt').write_text('index.html\n')
-    (out / 'link.txt').write_text(url + '\n')
+    (out / 'index.html').write_text(t.replace('/*STORY*/', json.dumps(page, ensure_ascii=False).replace('<', '\\u003c')), encoding='utf-8')
+    (out / 'publish.txt').write_text('index.html\n', encoding='utf-8')
+    (out / 'link.txt').write_text(url + '\n', encoding='utf-8')
     print('built', out / 'index.html', len(story['slides']), 'screens')
     print('link:', url)
     if '/s/' in url:
@@ -80,7 +80,7 @@ def short(url):
 def account():
     """Hashes of the signed-in Claude account: the email picks the link, the account id proves it is theirs. None without one."""
     f = pathlib.Path(os.environ.get('CLAUDE_CONFIG_DIR') or pathlib.Path.home()) / '.claude.json'
-    try: a = json.loads(f.read_text()).get('oauthAccount') or {}
+    try: a = json.loads(f.read_text(encoding='utf-8')).get('oauthAccount') or {}
     except Exception: return None
     email, uid = str(a.get('emailAddress') or '').strip().lower(), str(a.get('accountUuid') or '')
     if not email or not uid: return None
@@ -91,14 +91,14 @@ def account():
 def inline_fonts(t):
     link = re.search(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)">', t)
     if not link: return t
-    css = FONT_CACHE.read_text() if FONT_CACHE.exists() else ''
+    css = FONT_CACHE.read_text(encoding='utf-8') if FONT_CACHE.exists() else ''
     if not css:
         try:
             raw = fetch(link.group(1).replace('&amp;', '&')).decode()
             css = merge(''.join('/* ' + b for b in raw.split('/* ')[1:] if re.match(r'latin(-ext)? \*/', b)))  # Latin only: keeps the page small
             for u in sorted(set(re.findall(r'https://fonts\.gstatic\.com/[^)\s]+', css))):
                 css = css.replace(u, 'data:font/woff2;base64,' + base64.b64encode(fetch(u)).decode())
-            FONT_CACHE.parent.mkdir(parents=True, exist_ok=True); FONT_CACHE.write_text(css)
+            FONT_CACHE.parent.mkdir(parents=True, exist_ok=True); FONT_CACHE.write_text(css, encoding='utf-8')
         except Exception as err:
             print(f'fonts not put in the page ({err}): it links Google Fonts instead'); return t
     t = re.sub(r'<link rel="preconnect"[^>]*>', '', t)

@@ -26,7 +26,7 @@ TYPES = [  # name, score (the highest wins), and the description it starts from;
 
 
 def main():
-    s = json.load(open(sys.argv[1]))
+    s = json.load(open(sys.argv[1], encoding='utf-8'))
     who = sys.argv[3] if len(sys.argv) > 3 else git_name()
     a, h, t, prev = s['all_usage'], s['human'], s['all_usage']['tokens'], s.get('previous_year') or {}
     ranked = sorted(TYPES, key=lambda x: -x[1](s))
@@ -35,7 +35,7 @@ def main():
     story = {'title': f"{who}'s Claude Wrapped {s['year']}", 'who': who, 'year': s['year'], 'repo': REPO,
              'slides': [{k: v for k, v in x.items() if v is not None} for x in slides if x]}
     story['reel'] = reel([x['id'] for x in story['slides']])
-    json.dump(story, open(sys.argv[2], 'w'), ensure_ascii=False, indent=1)
+    json.dump(story, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('drafted', sys.argv[2], len(story['slides']), 'screens; type:', ranked[0][0])
 
 
@@ -44,7 +44,7 @@ def main():
 def cover(s, who, prev):
     a = s['all_usage']; first = a['first_active_day']
     nth = int(s['year']) - int(s.get('first_year') or s['year']) + 1
-    text = f"Your *{ordinal(nth)} year* with Claude. Here is how it went." if prev or nth > 1 else f"It started on *{nice(first)}*: your first year with Claude. Here is everything since."
+    text = f"Your *{ordinal(nth)} year* with Claude. Here is how it went." if prev or nth > 1 else (f"It started on *{nice(first)}*: your first year with Claude. Here is everything since." if first else "Your year with Claude, from what this computer kept.")
     return {'kind': 'cover', 'id': 'start', 'seconds': 6, 'mood': 'clay', 'spark': 'tr', 'eyebrow': f"Claude Wrapped · {s['year']}",
             'title': f"{who},\nyour year\nwith ==Claude==", 'text': text}
 
@@ -67,6 +67,7 @@ def sessions(s, prev):
 
 def days(s, prev):
     a = s['all_usage']
+    if not a['first_active_day'] or not a['daily_activity']: return None
     span = (date.fromisoformat(a['last_active_day']) - date.fromisoformat(a['first_active_day'])).days + 1
     return {'kind': 'heatmap', 'id': 'days', 'seconds': 8, 'mood': 'ivory', 'eyebrow': 'Every day', 'title': f"=={a['active_days']} days==\nwith Claude.",
             'delta': delta(a['active_days'], prev.get('active_days'), prev, days=True), 'days': a['daily_activity'],
@@ -167,6 +168,7 @@ def fun_facts(s):
 
 def tokens(s, prev):
     a = s['all_usage']; t = a['tokens']
+    if not t['total']: return None
     read = t['input'] + t['cache_read'] + t['cache_write']
     years = round(read * .75 / 250 / 60 / 24 / 365)  # 0.75 words a token, 250 words a minute, nonstop
     text = (f"Claude’s replies alone would fill about *{novels(t['output']):,}* novels. " if a['token_split_known'] and t['output'] else '') + \
@@ -204,15 +206,18 @@ def finale(s, who, ranked):
     big = max(sm, key=sm.get) if sm else None
     phrase = s['top_phrases'][0][0] if s['top_phrases'] else None
     model = s['models']['top'][0]['name'] if s['models']['top'] else None
-    tiles = [[compact(a['tokens']['total']), 'tokens', 'l', 'hot'], [ranked[0][0].replace('The ', ''), 'your type', 'w', 'dark']]
+    big_tile = [compact(a['tokens']['total']), 'tokens', 'l', 'hot'] if a['tokens']['total'] else [compact(h['prompts']), 'prompts', 'l', 'hot']
+    tiles = [big_tile, [ranked[0][0].replace('The ', ''), 'your type', 'w', 'dark']]
     tiles += [[model, 'top model', 'w']] if model else []  # beside the tokens and the type, at the top
-    tiles += [[compact(h['prompts']), 'prompts', 's'], [compact(a['sessions']), 'sessions', 's'], [str(a['active_days']), 'days', 's'], [compact(s['lines_written']), 'lines', 's']]
+    tiles += [t for t in ([compact(h['prompts']), 'prompts', 's'], [compact(a['sessions']), 'sessions', 's'], [str(a['active_days']), 'days', 's'], [compact(s['lines_written']), 'lines', 's'])
+              if t[0] not in ('0', '') and t[1] != big_tile[1]]
     tiles += [[f"“{phrase}”", 'catchphrase', 'w']] if phrase else []
-    tiles += [[s['uses'][0]['name'], 'top use', 'w']]
-    extra = [[MONTHS[int(big[5:]) - 1] if big else '—', 'busiest month', 's'], [pct(a['tokens']['cache_hit_rate']), 'from cache', 's'],
-             [compact(h['hours_with_claude']), 'hours', 's'], [compact(h['questions']), 'questions', 's']]
+    tiles += [[s['uses'][0]['name'], 'top use', 'w']] if s['uses'] else []
+    extra = [t for t in ([MONTHS[int(big[5:]) - 1] if big else '', 'busiest month', 's'], [pct(a['tokens']['cache_hit_rate']) if a['tokens']['total'] else '', 'from cache', 's'],
+             [compact(h['hours_with_claude']), 'hours', 's'], [compact(h['questions']), 'questions', 's'], [str(h['days_with_prompts']), 'days typing', 's'])
+             if t[0] not in ('', '0')]  # spare tiles, only with something in them
     while cells(tiles) < 16 and extra: tiles.append(extra.pop(0))  # four full rows of four, which the square and wide shapes need
-    tiles += [[f"{a['longest_streak']['days']}-day streak", 'your year', 'bars']]  # the sessions screen's months as bars under the grid, with this note
+    tiles += [[f"{a['longest_streak']['days']}-day streak", 'your year', 'bars']] if sm else []  # the sessions screen's months as bars under the grid, with this note
     whose = 'Your' if who == 'You' else f"{who}’s"
     return {'kind': 'bento', 'id': 'finale', 'seconds': 12, 'mood': 'ivory', 'eyebrow': f"Claude Wrapped · {s['year']}", 'title': f"{whose} whole ==year==.", 'tiles': tiles}
 
