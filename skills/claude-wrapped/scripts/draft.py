@@ -222,8 +222,9 @@ def finale(s, who, ranked):
     tiles += [[model, 'top model', 'w']] if model else []  # beside the tokens and the type, at the top
     tiles += [t for t in ([compact(h['prompts']), 'prompts', 's'], [compact(a['sessions']), 'sessions', 's'], [str(a['active_days']), 'days', 's'], [compact(s['lines_written']), 'lines', 's'])
               if t[0] not in ('0', '') and t[1] != big_tile[1]]
+    skill = (s.get('skills') or [None])[0]  # the top skill; with none, the top use keeps the grid full
+    tiles += [[f"/{skill[0].split(':')[-1]}", 'top skill', 'w']] if skill else [[s['uses'][0]['name'], 'top use', 'w']] if s['uses'] else []
     tiles += [[f"“{phrase}”", 'catchphrase', 'w']] if phrase else []
-    tiles += [[s['uses'][0]['name'], 'top use', 'w']] if s['uses'] else []
     extra = [t for t in ([MONTHS[int(big[5:]) - 1] if big else '', 'busiest month', 's'], [pct(a['tokens']['cache_hit_rate']) if a['tokens']['total'] else '', 'from cache', 's'],
              [compact(h['hours_with_claude']), 'hours', 's'], [compact(h['questions']), 'questions', 's'], [str(h['days_with_prompts']), 'days typing', 's'])
              if t[0] not in ('', '0')]  # spare tiles, only with something in them
